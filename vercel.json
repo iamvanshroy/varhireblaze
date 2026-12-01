@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    {"source": "/rams-wellness-point/:path*", "destination": "https://ramswellnesspoint.com/:path*", "permanent": false}
+  ],
   "headers": [
     {"source": "/download/(.*)\\.apk", "headers": [
       {"key": "Content-Type", "value": "application/vnd.android.package-archive"},

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rams Wellness Point – NLP, Hypno Heal & Past Life Regression</title>
+<meta name="description" content="Rams Wellness Point: NLP, Hypno Heal and Past Life Regression sessions with Dr. Ruma Roy, certified by IPHM UK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#3a1d5c; --plum-soft:#6b4a96; --mist:#efe8f7; --cream:#fbf8f3;
+  --gold:#b08a45; --forest:#1f3d36; --ink:#2a2233; --line:#e4d9ee;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;font-size:17px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:var(--plum);line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:5;background:rgba(251,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--plum);text-decoration:none}
+nav a{margin-left:22px;text-decoration:none;font-size:.95rem;color:var(--plum-soft)}
+nav a:hover{color:var(--plum)}
+
+.hero{background:radial-gradient(ellipse at 50% 30%,#f6ecff 0%,var(--mist) 45%,var(--cream) 100%);padding:72px 0 88px;text-align:center;overflow:hidden}
+.orb-box{position:relative;width:240px;height:240px;margin:0 auto 36px;display:grid;place-items:center}
+.orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff8e6,#e9d3ff 45%,#b79be0 100%);box-shadow:0 0 80px 20px rgba(183,155,224,.45);animation:breathe 8s ease-in-out infinite}
+.orb.ring{background:none;box-shadow:none;border:1px solid rgba(176,138,69,.5);animation-delay:.6s;transform:scale(1.25)}
+.orb-label{position:relative;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--plum)}
+.orb-label::after{content:"Breathe in";animation:words 8s steps(1) infinite}
+@keyframes breathe{0%,100%{transform:scale(.72)}50%{transform:scale(1)}}
+@keyframes words{0%{content:"Breathe in"}50%{content:"Breathe out"}}
+.doc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.6rem;color:var(--plum-soft);margin-bottom:6px}
+.scene{max-width:720px;margin:26px auto 30px}
+.scene svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 18px 50px rgba(90,60,140,.22)}
+.scene .aura{transform-box:fill-box;transform-origin:center;animation:breathe 8s ease-in-out infinite}
+.scene .a2{animation-delay:.5s}
+.scene .rays{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+.scene .orb-label{margin-top:14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.scene .aura,.scene .rays{animation:none}}
+.orb-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--plum)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);max-width:15ch;margin:0 auto 14px}
+.hero p.sub{max-width:52ch;margin:0 auto 30px;color:#4b3f5a;font-size:1.1rem}
+.btn{display:inline-block;padding:13px 28px;border-radius:999px;background:var(--plum);color:#fff;text-decoration:none;font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--plum-soft)}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum);margin-left:10px}
+.btn.ghost:hover{background:var(--plum);color:#fff}
+.badge{display:inline-block;margin-top:34px;padding:7px 18px;border:1px solid var(--gold);border-radius:999px;font-size:.9rem;color:#7a5d27;background:#fffaf0}
+
+section{padding:84px 0}
+section h2{font-size:clamp(2rem,4.5vw,2.9rem);margin-bottom:12px}
+.lead{max-width:58ch;color:#4b3f5a;margin-bottom:40px}
+
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:1px solid var(--line)}
+.svc{padding:28px 26px 28px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-size:1.6rem;margin-bottom:8px}
+.svc p{font-size:.97rem;color:#4b3f5a}
+
+.about{background:var(--forest);color:#e9efe9}
+.about h2{color:#fff}
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about p{margin-bottom:14px;color:#d5e0d8}
+.quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.3;color:#f3e3bf;border-left:2px solid var(--gold);padding-left:24px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;counter-reset:s}
+.step{counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--mist);color:var(--plum);font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:12px}
+.step h3{font-size:1.45rem;margin-bottom:6px}
+
+.contact{background:var(--mist)}
+.contact .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.ways p{margin-bottom:16px}
+.ways a{color:var(--plum);font-weight:600}
+form{display:grid;gap:14px}
+label{font-size:.92rem;font-weight:600;color:var(--plum)}
+input,textarea{width:100%;margin-top:5px;padding:12px 14px;border:1px solid #cdbde0;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.note{font-size:.88rem;color:#6a5d7a}
+#status{font-weight:600;color:var(--forest);min-height:1.4em}
+
+footer{padding:34px 0;text-align:center;font-size:.88rem;color:#6a5d7a}
+footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
+
+@media(max-width:760px){
+  nav a:not(.keep){display:none}
+  .about .grid,.contact .grid{grid-template-columns:1fr;gap:32px}
+  .btn.ghost{margin:12px 0 0}
+  section{padding:60px 0}
+}
+@media(prefers-reduced-motion:reduce){.orb{animation:none;transform:scale(.9)}.orb-label::after{animation:none}}
+
+/* reviews */
+.reviews{background:var(--cream)}
+.rev-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.phone{width:272px;padding:10px;border-radius:48px;background:linear-gradient(145deg,#faf9fc,#d8d4e0);border:1px solid #fff;box-shadow:0 30px 60px rgba(70,45,110,.25),inset 0 0 0 1.5px #cfc9da;margin:0 auto}
+.screen{position:relative;border-radius:38px;overflow:hidden;background:#000}
+.screen img{display:block;width:100%;height:auto}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:86px;height:25px;background:#000;border-radius:999px;z-index:2}
+.cards{display:grid;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s cubic-bezier(.16,1,.3,1)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(90,60,140,.12)}
+.card p{font-family:'Cormorant Garamond',serif;font-size:1.3rem;line-height:1.45;color:var(--plum)}
+.card cite{display:block;margin-top:10px;font-style:normal;font-size:.92rem;color:var(--plum-soft);font-weight:600}
+.note2{margin-top:18px;font-size:.85rem;color:#6a5d7a}
+
+/* view counter */
+#views{position:fixed;top:76px;right:14px;z-index:6;padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--plum);background:rgba(255,255,255,.35);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);border:1px solid rgba(255,255,255,.6);opacity:0;transition:opacity 1s ease}
+#views.on{opacity:1}
+
+/* smooth reveal */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.btn,nav a{transition:background .4s cubic-bezier(.16,1,.3,1),color .4s,transform .4s cubic-bezier(.16,1,.3,1)}
+.btn:hover{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.card,.btn{transition:none}}
+
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-bottom:16px}
+.flinks a{text-decoration:none;color:var(--plum);font-weight:600}
+.flinks a:hover{color:var(--gold)}
+@media(max-width:760px){.rev-grid{grid-template-columns:1fr;gap:36px}#views{top:70px}}
+</style>
+</head>
+<body>
+
+<div id="views" aria-live="polite"></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Rams Wellness Point</a>
+    <nav>
+      <a href="#services">Sessions</a>
+      <a href="#about">About</a>
+      <a href="#begin">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a class="keep" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <p class="doc">Dr. Ruma Roy</p>
+    <h1>Heal within. Transform your life.</h1>
+    <figure class="scene">
+      <svg viewBox="0 0 640 360" role="img" aria-label="A peaceful beach with a sun and a tree, and a person sitting in meditation surrounded by a softly breathing glow">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c6f2"/><stop offset=".6" stop-color="#fbe6d4"/><stop offset="1" stop-color="#fff3df"/></linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb9e0"/><stop offset="1" stop-color="#8fd0cf"/></linearGradient>
+          <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3c0"/><stop offset="1" stop-color="#ead2a6"/></linearGradient>
+          <radialGradient id="sunglow"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>
+          <radialGradient id="aura"><stop offset="0" stop-color="#fff8e6" stop-opacity=".95"/><stop offset=".6" stop-color="#e3ccff" stop-opacity=".55"/><stop offset="1" stop-color="#e3ccff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="640" height="360" fill="url(#sky)"/>
+        <circle cx="110" cy="92" r="80" fill="url(#sunglow)"/>
+        <g class="rays" stroke="#d9a93a" stroke-width="3" stroke-linecap="round">
+          <path d="M110 40v-14M110 144v14M58 92H44M162 92h14M73 55l-10-10M147 129l10 10M147 55l10-10M73 129l-10 10"/>
+        </g>
+        <circle cx="110" cy="92" r="30" fill="#f4c04f"/>
+        <rect y="190" width="640" height="80" fill="url(#sea)"/>
+        <g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round">
+          <path d="M40 210q20-8 40 0t40 0M260 224q20-8 40 0t40 0M420 206q20-8 40 0t40 0M150 244q20-8 40 0t40 0"/>
+        </g>
+        <path d="M0 262C140 236 300 258 440 246S600 240 640 250V360H0Z" fill="url(#sand)"/>
+        <path d="M0 262C140 236 300 258 440 246S600 240 640 250" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".7"/>
+        <!-- tree -->
+        <path d="M548 312C556 262 540 218 556 160" fill="none" stroke="#7b5a3a" stroke-width="11" stroke-linecap="round"/>
+        <g fill="#2f6b4f">
+          <ellipse cx="556" cy="156" rx="52" ry="12" transform="rotate(-20 556 156)"/>
+          <ellipse cx="556" cy="156" rx="52" ry="12" transform="rotate(25 556 156)"/>
+          <ellipse cx="556" cy="156" rx="48" ry="11" transform="rotate(-62 556 156)" fill="#3b7f5d"/>
+          <ellipse cx="556" cy="156" rx="48" ry="11" transform="rotate(65 556 156)" fill="#3b7f5d"/>
+          <ellipse cx="556" cy="156" rx="40" ry="10" transform="rotate(-92 556 156)"/>
+        </g>
+        <!-- breathing glow -->
+        <circle class="aura a2" cx="320" cy="236" r="128" fill="url(#aura)"/>
+        <circle class="aura a1" cx="320" cy="236" r="96" fill="url(#aura)"/>
+        <!-- seated meditation figure -->
+        <g fill="#4a2a73">
+          <circle cx="320" cy="176" r="17"/>
+          <path d="M296 296C298 240 306 206 320 200C334 206 342 240 344 296Z"/>
+          <path d="M306 214C282 242 266 272 270 292L284 292C284 274 296 250 316 230Z"/>
+          <path d="M334 214C358 242 374 272 370 292L356 292C356 274 344 250 324 230Z"/>
+          <ellipse cx="320" cy="298" rx="62" ry="15"/>
+        </g>
+        <circle cx="320" cy="226" r="5" fill="#ffe9a8"/>
+      </svg>
+      <figcaption class="orb-label" aria-hidden="true"></figcaption>
+    </figure>
+    <p class="sub">Calm, guided sessions in NLP, Hypno Heal and Past Life Regression to help you release stress, build a steadier mind and reconnect with yourself.</p>
+    <a class="btn" href="#contact">Book a conversation</a>
+    <a class="btn ghost" href="https://ig.me/m/ramsroy" target="_blank" rel="noopener">DM me for queries</a>
+    <div><span class="badge">Certified Therapist · IPHM UK</span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Sessions</h2>
+    <p class="lead">Each session is gentle, private and paced to you.</p>
+    <div class="services">
+      <div class="svc"><h3>NLP &amp; mindset</h3><p>Build empowering thought patterns, confidence and a more positive way of responding to life.</p></div>
+      <div class="svc"><h3>Hypno Heal</h3><p>Guided relaxation and inner exploration to support emotional well-being and ease stress and anxiety.</p></div>
+      <div class="svc"><h3>Past Life Regression</h3><p>Explore inner experiences and imagery through guided relaxation, in a safe and supportive space.</p></div>
+      <div class="svc"><h3>Inner child &amp; self-discovery</h3><p>Gently revisit old feelings, find your purpose and grow in self-awareness.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap grid">
+    <div>
+      <h2>Meet Dr. Ruma Roy</h2>
+      <p>Dr. Roy is a certified NLP Practitioner, Hypno Heal Therapist and Past Life Regression Therapist, certified by IPHM, UK.</p>
+      <p>Her work is about creating a quiet space where you feel heard, so you can let go of what weighs on you and move forward with clarity.</p>
+    </div>
+    <p class="quote">Your healing journey begins with a single step towards yourself.</p>
+  </div>
+</section>
+
+<section id="begin">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Starting is simple.</p>
+    <div class="steps">
+      <div class="step"><h3>Say hello</h3><p>Send a message or a query below. Share what you would like support with.</p></div>
+      <div class="step"><h3>We talk</h3><p>You get a friendly reply and we agree which session suits you best.</p></div>
+      <div class="step"><h3>Begin your session</h3><p>Relax, breathe and let the guided session unfold at your pace.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="wrap">
+    <h2>Kind words</h2>
+    <p class="lead">What people said after their sessions.</p>
+    <div class="rev-grid">
+      <div class="phone rv"><div class="screen"><div class="island"></div><img src="review-chat.png" alt="A client's message thanking Dr. Roy after a session (names hidden)" loading="lazy"></div></div>
+      <div class="cards">
+        <blockquote class="card rv"><p>Your gentle guidance through relaxation and body awareness made the session truly soothing. I felt deeply relaxed and peaceful throughout.</p><cite>Mr. Ansh</cite></blockquote>
+        <blockquote class="card rv" style="--d:.12s"><p>I felt such a positive aura while talking to you. Your warmth made the session feel like a genuine connection.</p><cite>Ms. Rudra Singh</cite></blockquote>
+        <blockquote class="card rv" style="--d:.24s"><p>Thank you for a beautiful healing experience with your calm and comforting approach.</p><cite>Ms. MLT Thakur</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap grid">
+    <div class="ways">
+      <h2>Get in touch</h2>
+      <p class="lead" style="margin-bottom:22px">DM me on Instagram for any query, or send a message by email.</p>
+      <p><a class="btn" href="https://ig.me/m/ramsroy" target="_blank" rel="noopener" style="color:#fff">DM me for queries</a></p>
+      <p>Email<br><a id="mailLink" href="#"></a></p>
+      <p>Instagram<br><a href="https://instagram.com/ramsroy" target="_blank" rel="noopener">@ramsroy</a> (DMs open)</p>
+    </div>
+    <form id="qform">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+      <label>How can I help?<textarea name="msg" required></textarea></label>
+      <button class="btn" type="submit">Send query</button>
+      <p id="status" role="status"></p>
+      <p class="note">Your message opens in your email app, addressed to Rams Wellness Point.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="#about">About</a>
+      <a href="https://instagram.com/ramsroy" target="_blank" rel="noopener">Instagram</a>
+      <a id="gmailLink" href="#">Gmail</a>
+      <a href="blog.html">Blog</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <p>© <span id="yr"></span> Rams Wellness Point</p>
+    <p>Sessions support emotional well-being and personal growth. They are not a substitute for medical or psychiatric care.</p>
+  </div>
+</footer>
+
+<script>
+  // EDIT THIS: the email where queries should arrive
+  const EMAIL = "your-email@example.com";
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const ml = document.getElementById('mailLink');
+  ml.textContent = EMAIL; ml.href = 'mailto:' + EMAIL;
+  document.getElementById('qform').addEventListener('submit', function(e){
+    e.preventDefault();
+    const f = new FormData(this);
+    const body = f.get('msg') + '\n\nFrom: ' + f.get('name') + ' (' + f.get('email') + ')';
+    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Query from ' + f.get('name')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('status').textContent = 'Opening your email app…';
+  });
+
+  document.getElementById('gmailLink').href = 'mailto:' + EMAIL;
+  // smooth reveal
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+  document.querySelectorAll('.svc,.step,.about .grid>*,.ways,#qform,.lead,section h2').forEach((el,i)=>{ el.classList.add('rv'); io.observe(el); });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  // view counter (free counterapi.dev; hidden if unavailable)
+  (async () => {
+    const box = document.getElementById('views');
+    try {
+      const seen = sessionStorage.getItem('rwp-seen');
+      const r = await fetch('https://api.counterapi.dev/v1/ramswellnesspoint/views' + (seen ? '' : '/up'));
+      const d = await r.json();
+      if (!seen) sessionStorage.setItem('rwp-seen','1');
+      if (typeof d.count === 'number') { box.textContent = d.count.toLocaleString() + ' views'; box.classList.add('on'); }
+    } catch (e) { /* counter stays hidden */ }
+  })();
+</script>
+</body>
+</html>

@@ -54,8 +54,10 @@ nav a:hover{color:var(--plum)}
 .scene .gust{stroke-dasharray:90 400;animation:gust var(--t,7s) linear infinite;animation-delay:var(--d,0s);opacity:0}
 @keyframes gust{0%{stroke-dashoffset:60;opacity:0}15%{opacity:.7}85%{opacity:.7}100%{stroke-dashoffset:-420;opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.scene .sun{animation:sunroam 36s ease-in-out infinite alternate}
-@keyframes sunroam{0%{transform:translate(0,14px)}25%{transform:translate(130px,-4px)}50%{transform:translate(260px,-18px)}75%{transform:translate(390px,-4px)}100%{transform:translate(480px,14px)}}
+.scene .sun-glow{transform-box:fill-box;transform-origin:center;animation:sunpulse 6s ease-in-out infinite alternate}
+@keyframes sunpulse{from{transform:scale(.92);opacity:.8}to{transform:scale(1.12);opacity:1}}
+.scene .rays{animation-duration:22s!important}
+.scene .rays2{transform-box:fill-box;transform-origin:center;animation:spin 34s linear infinite reverse}
 .scene .sea-w{animation:wavedrift 7s linear infinite}
 .scene .sea-w.w2{animation-duration:11s;animation-direction:reverse}
 .scene .sea-w.w3{animation-duration:9s}
@@ -239,7 +241,8 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
           <radialGradient id="aura"><stop offset="0" stop-color="#fff8e6" stop-opacity=".95"/><stop offset=".6" stop-color="#e3ccff" stop-opacity=".55"/><stop offset="1" stop-color="#e3ccff" stop-opacity="0"/></radialGradient>
         </defs>
         <rect width="640" height="360" fill="url(#sky)"/>
-        <g class="sun"><circle cx="110" cy="92" r="80" fill="url(#sunglow)"/>
+        <g class="sun"><circle class="sun-glow" cx="110" cy="92" r="80" fill="url(#sunglow)"/>
+        <circle class="rays2" cx="110" cy="92" r="52" fill="none" stroke="#d9a93a" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 14"/>
         <g class="rays" stroke="#d9a93a" stroke-width="3" stroke-linecap="round">
           <path d="M110 40v-14M110 144v14M58 92H44M162 92h14M73 55l-10-10M147 129l10 10M147 55l10-10M73 129l-10 10"/>
         </g>

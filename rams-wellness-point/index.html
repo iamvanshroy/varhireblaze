@@ -140,6 +140,30 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
 .flinks a{text-decoration:none;color:var(--plum);font-weight:600}
 .flinks a:hover{color:var(--gold)}
 @media(max-width:760px){.rev-grid{grid-template-columns:1fr;gap:36px}#views{top:70px}}
+
+/* crystal shop strip */
+.shop{background:#0b0a0d;color:#f5f1ea}
+.shop h2{color:#f5f1ea}
+.shop .lead{color:#a59fae}
+.shop .eyebrow{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:#d4b071;margin-bottom:10px}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.prod{background:#1c1821;border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .7s cubic-bezier(.16,1,.3,1),border-color .4s,box-shadow .7s cubic-bezier(.16,1,.3,1)}
+.prod:hover{transform:translateY(-6px);border-color:rgba(212,176,113,.45);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.prod .pic{aspect-ratio:1/1;background:#fff;overflow:hidden}
+.prod .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.prod:hover .pic img{transform:scale(1.07)}
+.prod .b{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prod h3{color:#f5f1ea;font-size:1.35rem}
+.prod .pr{color:#a59fae;font-size:.85rem;flex:1}
+.prod .pr b{color:#f3dca6;font-family:'Cormorant Garamond',serif;font-size:1.5rem}
+.gbtn{display:block;text-align:center;margin-top:10px;padding:10px 16px;border-radius:999px;background:#d4b071;color:#120f0a;font-weight:700;text-decoration:none;font-size:.92rem;transition:background .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+.gbtn:hover{background:#f3dca6;transform:scale(1.03)}
+.shop .more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
+.shop .btn.ghost{color:#d4b071;border-color:rgba(212,176,113,.6);margin:0}
+.shop .btn.ghost:hover{background:rgba(212,176,113,.12);color:#f3dca6}
+.book-row{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.book-row .btn.ghost{margin:0}
+@media(max-width:760px){nav a{margin-left:14px;font-size:.88rem;white-space:nowrap}.brand{font-size:1.2rem;white-space:nowrap}.prods{grid-template-columns:repeat(2,1fr);gap:12px}.prod h3{font-size:1.15rem}.prod .b{padding:12px}.gbtn{padding:9px 10px}}
 </style>
 <meta name="google-adsense-account" content="ca-pub-2294548111828867">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2294548111828867" crossorigin="anonymous"></script>
@@ -161,6 +185,7 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
       <a href="#about">About</a>
       <a href="#begin">How it works</a>
       <a href="#reviews">Reviews</a>
+      <a class="keep" href="#shop">Crystal Store</a>
       <a class="keep" href="#contact">Get in touch</a>
     </nav>
   </div>
@@ -233,6 +258,23 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
       <div class="svc"><h3>Past Life Regression</h3><p>Explore inner experiences and imagery through guided relaxation, in a safe and supportive space.</p></div>
       <div class="svc"><h3>Inner child &amp; self-discovery</h3><p>Gently revisit old feelings, find your purpose and grow in self-awareness.</p></div>
     </div>
+    <div class="book-row"><a class="btn" href="#contact">Book a session</a><a class="btn ghost" href="https://ig.me/m/ramsroy" target="_blank" rel="noopener">Ask on Instagram</a></div>
+  </div>
+</section>
+
+<section id="shop" class="shop">
+  <div class="wrap">
+    <p class="eyebrow">Crystal Store</p>
+    <h2>The Prosperity Collection</h2>
+    <p class="lead">Pyrite and clear quartz pieces, hand-picked and energised by Dr. Rama Roy. Starting from only ₹999. Tap Get it to order by Instagram DM.</p>
+    <div class="prods">
+      <div class="prod rv" style="--d:0.00s"><a class="pic" href="/store#wealth-bracelet"><img src="/store/wealth-bracelet.webp" alt="Money Wealth Bracelet" loading="lazy" style="object-fit:contain"></a><div class="b"><h3>Money Wealth Bracelet</h3><p class="pr">Eight prosperity stones<br>From <b>₹999</b></p><a class="gbtn" href="https://ig.me/m/ramsroy" target="_blank" rel="noopener" data-p="Money Wealth Bracelet">Get it · DM us on IG</a></div></div>
+      <div class="prod rv" style="--d:0.08s"><a class="pic" href="/store#raw-pyrite"><img src="/store/raw-pyrite.webp" alt="Raw Pyrite" loading="lazy"></a><div class="b"><h3>Raw Pyrite</h3><p class="pr">Natural money stone<br>From <b>₹999</b></p><a class="gbtn" href="https://ig.me/m/ramsroy" target="_blank" rel="noopener" data-p="Raw Pyrite">Get it · DM us on IG</a></div></div>
+      <div class="prod rv" style="--d:0.16s"><a class="pic" href="/store#pyrite-tree"><img src="/store/pyrite-tree.webp" alt="Mini Pyrite Tree" loading="lazy"></a><div class="b"><h3>Mini Pyrite Tree</h3><p class="pr">Handcrafted money tree<br>From <b>₹999</b></p><a class="gbtn" href="https://ig.me/m/ramsroy" target="_blank" rel="noopener" data-p="Mini Pyrite Tree">Get it · DM us on IG</a></div></div>
+      <div class="prod rv" style="--d:0.24s"><a class="pic" href="/store#pyrite-anklet"><img src="/store/pyrite-anklet.webp" alt="Pyrite Anklet" loading="lazy" style="object-fit:contain"></a><div class="b"><h3>Pyrite Anklet</h3><p class="pr">Diamond-cut, adjustable<br>From <b>₹999</b></p><a class="gbtn" href="https://ig.me/m/ramsroy" target="_blank" rel="noopener" data-p="Pyrite Anklet">Get it · DM us on IG</a></div></div>
+      <div class="prod rv" style="--d:0.32s"><a class="pic" href="/store#clear-quartz"><img src="/store/clear-quartz.webp" alt="Clear Quartz Bracelet" loading="lazy"></a><div class="b"><h3>Clear Quartz Bracelet</h3><p class="pr">Clarity and focus<br>From <b>₹999</b></p><a class="gbtn" href="https://ig.me/m/ramsroy" target="_blank" rel="noopener" data-p="Clear Quartz Bracelet">Get it · DM us on IG</a></div></div>
+    </div>
+    <div class="more"><a class="btn" href="/store">View the full store</a><a class="btn ghost" href="#contact">Book a healing session</a></div>
   </div>
 </section>
 
@@ -363,6 +405,7 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
     <div class="flinks">
       <a href="#about">About</a>
       <a href="https://instagram.com/ramsroy" target="_blank" rel="noopener">Instagram</a>
+      <a href="/store">Crystal Store</a>
       <a href="dm.html">DM us</a>
       <a id="gmailLink" href="#">Gmail</a>
       <a href="blog.html">Blog</a>
@@ -409,6 +452,13 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
       if (typeof d.value === 'number') show(d.value);
     } catch (e) { /* counter stays hidden */ }
   })();
+</script>
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:30;background:rgba(30,26,35,.92);color:#f5f1ea;border:1px solid rgba(212,176,113,.45);padding:11px 20px;border-radius:999px;font-size:.9rem;transition:all .6s cubic-bezier(.16,1,.3,1);pointer-events:none;max-width:92vw;text-align:center"></div>
+<script>
+(function(){const t=document.getElementById('toast');let h;
+function show(m){t.textContent=m;t.style.opacity=1;t.style.transform='translate(-50%,0)';clearTimeout(h);h=setTimeout(()=>{t.style.opacity=0;t.style.transform='translate(-50%,30px)'},4200)}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const m='Hi! I would like to order the '+b.dataset.p+' from ramswellnesspoint.com/store';
+try{navigator.clipboard.writeText(m).then(()=>show('Copied “'+b.dataset.p+'”. Paste it in the Instagram DM ✨'),()=>show('Mention “'+b.dataset.p+'” in your Instagram DM'))}catch(e){show('Mention “'+b.dataset.p+'” in your Instagram DM')}}))})();
 </script>
 </body>
 </html>

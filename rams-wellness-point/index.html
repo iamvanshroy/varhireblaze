@@ -43,7 +43,29 @@ nav a:hover{color:var(--plum)}
 .scene .rays{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
 .scene .orb-label{margin-top:14px}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.scene .aura,.scene .rays{animation:none}}
+.scene .sun{animation:sunroam 36s ease-in-out infinite alternate}
+@keyframes sunroam{0%{transform:translate(0,14px)}25%{transform:translate(130px,-4px)}50%{transform:translate(260px,-18px)}75%{transform:translate(390px,-4px)}100%{transform:translate(480px,14px)}}
+.scene .sea-w{animation:wavedrift 7s linear infinite}
+.scene .sea-w.w2{animation-duration:11s;animation-direction:reverse}
+.scene .sea-w.w3{animation-duration:9s}
+@keyframes wavedrift{to{transform:translateX(-80px)}}
+.scene .sea-sheen{animation:sheen 6s ease-in-out infinite alternate}
+@keyframes sheen{from{opacity:0}to{opacity:.22}}
+.scene .shore{animation:lap 7s ease-in-out infinite alternate}
+@keyframes lap{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.scene .tree{transform-origin:548px 312px;animation:treesway 6s ease-in-out infinite alternate}
+@keyframes treesway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.6deg)}}
+.scene .frond{transform-origin:556px 156px;animation:frond 3.4s ease-in-out infinite alternate}
+.scene .frond:nth-child(2){animation-delay:-.7s}.scene .frond:nth-child(3){animation-delay:-1.4s}.scene .frond:nth-child(4){animation-delay:-2.1s}.scene .frond:nth-child(5){animation-delay:-2.8s}
+@keyframes frond{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.scene .body{transform-origin:320px 298px;animation:inhale 8s ease-in-out infinite}
+@keyframes inhale{0%,100%{transform:scale(.985,.975)}50%{transform:scale(1.025,1.035)}}
+.scene .head{animation:headlift 8s ease-in-out infinite}
+@keyframes headlift{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-3px)}}
+.scene .heart{transform-box:fill-box;transform-origin:center;animation:heart 8s ease-in-out infinite}
+@keyframes heart{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}}
 .orb-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--plum)}
 .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);max-width:15ch;margin:0 auto 14px}
 .hero p.sub{max-width:52ch;margin:0 auto 30px;color:#4b3f5a;font-size:1.1rem}
@@ -197,7 +219,7 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
     <p class="doc">Dr. Rama Roy</p>
     <h1>Heal within. Transform your life.</h1>
     <figure class="scene">
-      <svg viewBox="0 0 640 360" role="img" aria-label="A peaceful beach with a sun and a tree, and a person sitting in meditation surrounded by a softly breathing glow">
+      <svg viewBox="0 0 640 360" role="img" aria-label="A peaceful beach with a drifting sun, gently moving waves, a palm swaying in the wind, and a person in headphones sitting in meditation and breathing slowly inside a soft glow">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c6f2"/><stop offset=".6" stop-color="#fbe6d4"/><stop offset="1" stop-color="#fff3df"/></linearGradient>
           <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb9e0"/><stop offset="1" stop-color="#8fd0cf"/></linearGradient>
@@ -206,38 +228,52 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
           <radialGradient id="aura"><stop offset="0" stop-color="#fff8e6" stop-opacity=".95"/><stop offset=".6" stop-color="#e3ccff" stop-opacity=".55"/><stop offset="1" stop-color="#e3ccff" stop-opacity="0"/></radialGradient>
         </defs>
         <rect width="640" height="360" fill="url(#sky)"/>
-        <circle cx="110" cy="92" r="80" fill="url(#sunglow)"/>
+        <g class="sun"><circle cx="110" cy="92" r="80" fill="url(#sunglow)"/>
         <g class="rays" stroke="#d9a93a" stroke-width="3" stroke-linecap="round">
           <path d="M110 40v-14M110 144v14M58 92H44M162 92h14M73 55l-10-10M147 129l10 10M147 55l10-10M73 129l-10 10"/>
         </g>
-        <circle cx="110" cy="92" r="30" fill="#f4c04f"/>
+        <circle cx="110" cy="92" r="30" fill="#f4c04f"/></g>
         <rect y="190" width="640" height="80" fill="url(#sea)"/>
+        <clipPath id="seaclip"><rect y="190" width="640" height="74"/></clipPath>
+        <g clip-path="url(#seaclip)"><rect class="sea-sheen" y="190" width="640" height="74" fill="#fff" opacity="0"/>
         <g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round">
-          <path d="M40 210q20-8 40 0t40 0M260 224q20-8 40 0t40 0M420 206q20-8 40 0t40 0M150 244q20-8 40 0t40 0"/>
-        </g>
+          <path class="sea-w" d="M-80 208q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+          <path class="sea-w w2" d="M-40 226q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+          <path class="sea-w w3" d="M-60 244q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke-opacity=".45"/>
+        </g></g>
         <path d="M0 262C140 236 300 258 440 246S600 240 640 250V360H0Z" fill="url(#sand)"/>
-        <path d="M0 262C140 236 300 258 440 246S600 240 640 250" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".7"/>
+        <path class="shore" d="M0 262C140 236 300 258 440 246S600 240 640 250" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".7"/>
         <!-- tree -->
+        <g class="tree">
         <path d="M548 312C556 262 540 218 556 160" fill="none" stroke="#7b5a3a" stroke-width="11" stroke-linecap="round"/>
         <g fill="#2f6b4f">
-          <ellipse cx="556" cy="156" rx="52" ry="12" transform="rotate(-20 556 156)"/>
-          <ellipse cx="556" cy="156" rx="52" ry="12" transform="rotate(25 556 156)"/>
-          <ellipse cx="556" cy="156" rx="48" ry="11" transform="rotate(-62 556 156)" fill="#3b7f5d"/>
-          <ellipse cx="556" cy="156" rx="48" ry="11" transform="rotate(65 556 156)" fill="#3b7f5d"/>
-          <ellipse cx="556" cy="156" rx="40" ry="10" transform="rotate(-92 556 156)"/>
-        </g>
+          <g class="frond"><ellipse cx="556" cy="156" rx="52" ry="12" transform="rotate(-20 556 156)"/></g>
+          <g class="frond"><ellipse cx="556" cy="156" rx="52" ry="12" transform="rotate(25 556 156)"/></g>
+          <g class="frond"><ellipse cx="556" cy="156" rx="48" ry="11" transform="rotate(-62 556 156)" fill="#3b7f5d"/></g>
+          <g class="frond"><ellipse cx="556" cy="156" rx="48" ry="11" transform="rotate(65 556 156)" fill="#3b7f5d"/></g>
+          <g class="frond"><ellipse cx="556" cy="156" rx="40" ry="10" transform="rotate(-92 556 156)"/></g>
+        </g></g>
         <!-- breathing glow -->
         <circle class="aura a2" cx="320" cy="236" r="128" fill="url(#aura)"/>
         <circle class="aura a1" cx="320" cy="236" r="96" fill="url(#aura)"/>
         <!-- seated meditation figure -->
         <g fill="#4a2a73">
-          <circle cx="320" cy="176" r="17"/>
-          <path d="M296 296C298 240 306 206 320 200C334 206 342 240 344 296Z"/>
-          <path d="M306 214C282 242 266 272 270 292L284 292C284 274 296 250 316 230Z"/>
-          <path d="M334 214C358 242 374 272 370 292L356 292C356 274 344 250 324 230Z"/>
+          <g class="body">
+            <path d="M296 296C298 240 306 206 320 200C334 206 342 240 344 296Z"/>
+            <path d="M306 214C282 242 266 272 270 292L284 292C284 274 296 250 316 230Z"/>
+            <path d="M334 214C358 242 374 272 370 292L356 292C356 274 344 250 324 230Z"/>
+            <circle class="heart" cx="320" cy="226" r="5" fill="#ffe9a8"/>
+          </g>
           <ellipse cx="320" cy="298" rx="62" ry="15"/>
+          <g class="head">
+            <circle cx="320" cy="176" r="17"/>
+            <path d="M302 177C300 145 340 145 338 177" fill="none" stroke="#f4c04f" stroke-width="4" stroke-linecap="round"/>
+            <rect x="296" y="168" width="11" height="20" rx="5.5" fill="#f4c04f"/>
+            <rect x="333" y="168" width="11" height="20" rx="5.5" fill="#f4c04f"/>
+            <rect x="299" y="172" width="5" height="12" rx="2.5" fill="#fff6cf"/>
+            <rect x="336" y="172" width="5" height="12" rx="2.5" fill="#fff6cf"/>
+          </g>
         </g>
-        <circle cx="320" cy="226" r="5" fill="#ffe9a8"/>
       </svg>
       <figcaption class="orb-label" aria-hidden="true"></figcaption>
     </figure>

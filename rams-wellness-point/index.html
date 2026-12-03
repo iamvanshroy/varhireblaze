@@ -47,6 +47,12 @@ nav a:hover{color:var(--plum)}
 #snd:hover{background:rgba(255,255,255,.55)}
 #snd svg{width:18px;height:18px;border-radius:0;box-shadow:none}
 #snd .off{display:none}#snd[aria-pressed="false"] .on{display:none}#snd[aria-pressed="false"] .off{display:block}
+.scene .fly{animation:leaffly var(--t,12s) linear infinite;animation-delay:var(--d,0s);opacity:0}
+.scene .bob{animation:leafbob var(--b,1.7s) ease-in-out infinite alternate}
+@keyframes leaffly{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:1}50%{transform:translate(-300px,var(--dy,30px)) rotate(240deg)}90%{opacity:1}100%{opacity:0;transform:translate(-640px,calc(var(--dy,30px) * -.5)) rotate(520deg)}}
+@keyframes leafbob{from{transform:translateY(-16px) rotate(-25deg)}to{transform:translateY(16px) rotate(25deg)}}
+.scene .gust{stroke-dasharray:90 400;animation:gust var(--t,7s) linear infinite;animation-delay:var(--d,0s);opacity:0}
+@keyframes gust{0%{stroke-dashoffset:60;opacity:0}15%{opacity:.7}85%{opacity:.7}100%{stroke-dashoffset:-420;opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .scene .sun{animation:sunroam 36s ease-in-out infinite alternate}
 @keyframes sunroam{0%{transform:translate(0,14px)}25%{transform:translate(130px,-4px)}50%{transform:translate(260px,-18px)}75%{transform:translate(390px,-4px)}100%{transform:translate(480px,14px)}}
@@ -70,7 +76,7 @@ nav a:hover{color:var(--plum)}
 .scene .heart{transform-box:fill-box;transform-origin:center;animation:heart 8s ease-in-out infinite}
 @keyframes heart{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
 
-@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .fly,.scene .gust{display:none}}
 .orb-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--plum)}
 .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);max-width:15ch;margin:0 auto 14px}
 .hero p.sub{max-width:52ch;margin:0 auto 30px;color:#4b3f5a;font-size:1.1rem}
@@ -258,6 +264,7 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
           <g class="frond"><ellipse cx="556" cy="156" rx="48" ry="11" transform="rotate(65 556 156)" fill="#3b7f5d"/></g>
           <g class="frond"><ellipse cx="556" cy="156" rx="40" ry="10" transform="rotate(-92 556 156)"/></g>
         </g></g>
+        <g class="wind" aria-hidden="true"><path class="gust" style="--t:6.5s;--d:-0s" d="M620 60c-60-8-120 8-190-2s-110 6-150 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path class="gust" style="--t:8s;--d:-2.5s" d="M640 110c-60-8-120 8-190-2s-110 6-150 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path class="gust" style="--t:7s;--d:-4.5s" d="M600 150c-60-8-120 8-190-2s-110 6-150 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path class="gust" style="--t:9s;--d:-6s" d="M630 30c-60-8-120 8-190-2s-110 6-150 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(552 150)" class="leaf"><g class="fly" style="--t:11s;--d:-0s;--dy:34px"><g class="bob" style="--b:1.6s" fill="#4f9a6d"><path d="M0 0C6-9 17-9 24 0C17 9 6 9 0 0Z"/><path d="M1 0H22" stroke="#00000033" stroke-width="1" fill="none"/></g></g></g><g transform="translate(548 170)" class="leaf"><g class="fly" style="--t:13s;--d:-3s;--dy:-20px"><g class="bob" style="--b:1.9s" fill="#7bb47a"><path d="M0 0C6-9 17-9 24 0C17 9 6 9 0 0Z"/><path d="M1 0H22" stroke="#00000033" stroke-width="1" fill="none"/></g></g></g><g transform="translate(556 140)" class="leaf"><g class="fly" style="--t:10s;--d:-5.5s;--dy:50px"><g class="bob" style="--b:1.4s" fill="#3b7f5d"><path d="M0 0C6-9 17-9 24 0C17 9 6 9 0 0Z"/><path d="M1 0H22" stroke="#00000033" stroke-width="1" fill="none"/></g></g></g><g transform="translate(550 160)" class="leaf"><g class="fly" style="--t:14s;--d:-8s;--dy:10px"><g class="bob" style="--b:2.1s" fill="#a8c77a"><path d="M0 0C6-9 17-9 24 0C17 9 6 9 0 0Z"/><path d="M1 0H22" stroke="#00000033" stroke-width="1" fill="none"/></g></g></g><g transform="translate(556 152)" class="leaf"><g class="fly" style="--t:12s;--d:-1.5s;--dy:-40px"><g class="bob" style="--b:1.7s" fill="#5aa878"><path d="M0 0C6-9 17-9 24 0C17 9 6 9 0 0Z"/><path d="M1 0H22" stroke="#00000033" stroke-width="1" fill="none"/></g></g></g><g transform="translate(546 175)" class="leaf"><g class="fly" style="--t:15s;--d:-9.5s;--dy:30px"><g class="bob" style="--b:2.0s" fill="#d9b36a"><path d="M0 0C6-9 17-9 24 0C17 9 6 9 0 0Z"/><path d="M1 0H22" stroke="#00000033" stroke-width="1" fill="none"/></g></g></g><g transform="translate(552 146)" class="leaf"><g class="fly" style="--t:12s;--d:-6.8s;--dy:-10px"><g class="bob" style="--b:1.5s" fill="#4f9a6d"><path d="M0 0C6-9 17-9 24 0C17 9 6 9 0 0Z"/><path d="M1 0H22" stroke="#00000033" stroke-width="1" fill="none"/></g></g></g></g>
         <!-- breathing glow -->
         <circle class="aura a2" cx="320" cy="236" r="128" fill="url(#aura)"/>
         <circle class="aura a1" cx="320" cy="236" r="96" fill="url(#aura)"/>
@@ -520,6 +527,7 @@ try{navigator.clipboard.writeText(m).then(()=>show('Copied “'+b.dataset.p+'”
       layer({ f: 700, base: 0.22, depth: 0.2, rate: 0.125 });   // main swell, one wave every 8 seconds
       layer({ f: 1400, base: 0.07, depth: 0.06, rate: 0.083 }); // soft foam, slower
       layer({ f: 260, base: 0.2, depth: 0.05, rate: 0.05 });    // deep calm undertone
+      layer({ f: 2200, base: 0.025, depth: 0.025, rate: 0.06 }); // faint breeze through the leaves
       started = true; };
     const set = v => { on = v; b.setAttribute('aria-pressed', v); b.querySelector('span').textContent = v ? 'Sound on' : 'Ocean sound';
       if (!started) { if (!v) return; start(); }

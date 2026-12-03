@@ -290,7 +290,7 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
           </g>
         </g>
       </svg>
-      <button id="snd" type="button" aria-pressed="false" aria-label="Play calming ocean sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Ocean sound</span></button>
+      <button id="snd" type="button" aria-pressed="false" aria-label="Play calming ocean and sitar sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Peace sound</span></button>
       <figcaption class="orb-label" aria-hidden="true"></figcaption>
     </figure>
     <p class="sub">Calm, guided sessions in NLP, Hypno Heal and Past Life Regression to help you release stress, build a steadier mind and reconnect with yourself. Sessions are held online on Google Meet, so you can join from home.</p>
@@ -511,7 +511,7 @@ footer p+p{margin-top:6px;max-width:60ch;margin-inline:auto}
 function show(m){t.textContent=m;t.style.opacity=1;t.style.transform='translate(-50%,0)';clearTimeout(h);h=setTimeout(()=>{t.style.opacity=0;t.style.transform='translate(-50%,30px)'},4200)}
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const m='Hi! I would like to order the '+b.dataset.p+' from ramswellnesspoint.com/store';
 try{navigator.clipboard.writeText(m).then(()=>show('Copied “'+b.dataset.p+'”. Paste it in the Instagram DM ✨'),()=>show('Mention “'+b.dataset.p+'” in your Instagram DM'))}catch(e){show('Mention “'+b.dataset.p+'” in your Instagram DM')}}))})();
-  // calming ocean sound (generated in the browser, starts only when tapped)
+  // calming ocean, tanpura and sitar sound (generated in the browser, starts only when tapped)
   (() => {
     const b = document.getElementById('snd'); if (!b) return;
     let ac, master, started = false, on = false;
@@ -526,15 +526,37 @@ try{navigator.clipboard.writeText(m).then(()=>show('Copied “'+b.dataset.p+'”
       const p = ac.createStereoPanner ? ac.createStereoPanner() : null;
       src.connect(lp); lp.connect(g); if (p) { g.connect(p); p.connect(master); const pl = ac.createOscillator(); pl.frequency.value = cfg.rate / 2; const pg = ac.createGain(); pg.gain.value = 0.5; pl.connect(pg); pg.connect(p.pan); pl.start(); } else g.connect(master);
       src.start(); lfo.start(); lfo2.start(); };
+    // sitar-like plucks (string model) over a soft tanpura drone, in a calm pentatonic scale
+    let bufs = {}, mus, timer, step = 0, idx = 2;
+    const SCALE = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.25]; // D E F# A B D E (Bhoopali-style)
+    const pluck = (f, sec, bright, decay) => { const sr = ac.sampleRate, N = Math.round(sr / f), n = Math.floor(sr * sec), y = new Float32Array(n);
+      let l = 0; for (let i = 0; i < N; i++) { l = l * (1 - bright) + (Math.random() * 2 - 1) * bright; y[i] = l; }
+      for (let i = N + 1; i < n; i++) y[i] = decay * 0.5 * (y[i - N] + y[i - N - 1]);
+      const b = ac.createBuffer(1, n, sr); b.getChannelData(0).set(y); return b; };
+    const play = (f, vol, glide, dest) => { const k = f + (dest ? 'd' : 's'); if (!bufs[k]) bufs[k] = dest ? pluck(f, 7, 0.35, 0.9992) : pluck(f, 5, 0.75, 0.9965);
+      const s = ac.createBufferSource(); s.buffer = bufs[k]; const g = ac.createGain(); const t = ac.currentTime;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dest ? 7 : 4.5));
+      if (glide) { s.playbackRate.setValueAtTime(1.035, t); s.playbackRate.exponentialRampToValueAtTime(1, t + 0.22); }
+      s.connect(g); g.connect(mus); s.start(t); s.stop(t + (dest ? 7 : 5)); };
+    const startMusic = () => { mus = ac.createGain(); mus.gain.value = 0.55;
+      const d = ac.createDelay(1); d.delayTime.value = 0.43; const fb = ac.createGain(); fb.gain.value = 0.38; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+      mus.connect(master); mus.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(master); };
+    const tick = () => { if (!on) return;
+      const tan = [220, 293.66, 293.66, 146.83][step % 4]; play(tan, 0.5, false, true); // tanpura: Pa Sa Sa low-Sa
+      if (step % 4 === 1 && Math.random() < 0.8) { // a slow sitar phrase every few seconds
+        const n = 1 + Math.floor(Math.random() * 3); let t0 = 0;
+        for (let i = 0; i < n; i++) { idx = Math.max(0, Math.min(SCALE.length - 1, idx + [-2, -1, -1, 1, 1, 2][Math.floor(Math.random() * 6)]));
+          const f = SCALE[idx]; setTimeout(() => { if (on) play(f, 0.42, true, false); }, t0); t0 += 700 + Math.random() * 900; } }
+      step++; timer = setTimeout(tick, 1700); };
     const start = () => { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
       layer({ f: 700, base: 0.22, depth: 0.2, rate: 0.125 });   // main swell, one wave every 8 seconds
       layer({ f: 1400, base: 0.07, depth: 0.06, rate: 0.083 }); // soft foam, slower
       layer({ f: 260, base: 0.2, depth: 0.05, rate: 0.05 });    // deep calm undertone
       layer({ f: 2200, base: 0.025, depth: 0.025, rate: 0.06 }); // faint breeze through the leaves
-      started = true; };
-    const set = v => { on = v; b.setAttribute('aria-pressed', v); b.querySelector('span').textContent = v ? 'Sound on' : 'Ocean sound';
+      startMusic(); started = true; };
+    const set = v => { on = v; b.setAttribute('aria-pressed', v); b.querySelector('span').textContent = v ? 'Sound on' : 'Peace sound';
       if (!started) { if (!v) return; start(); }
-      ac.resume(); const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(v ? 0.9 : 0, t + 2); };
+      ac.resume(); if (v) { clearTimeout(timer); step = 0; tick(); } else clearTimeout(timer); const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(v ? 0.9 : 0, t + 2); };
     b.addEventListener('click', () => set(!on));
     document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (on) ac.resume(); });
   })();

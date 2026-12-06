@@ -431,13 +431,13 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="gwin" id="stage">
       <div class="gwin-bar"><i></i><i></i><i></i><span>VarHireBlaze Games</span><em><span class="dot"></span>LIVE</em></div>
       <div class="gwin-tabs" id="liveTabs">
-        <button data-k="wfh" class="on">Home Office</button><button data-k="boss">Boss Alert</button><button data-k="jam">Jam Session</button><button data-k="grind">Rise &amp; Grind</button><button data-k="wake">Wake Up Rush</button><button data-k="metro">Metro Rush</button><button data-k="stairs">Career Ladder</button><button data-k="shop">VB24 Store</button><button data-k="apex">Apex Highway</button><button data-k="drift">Drift Circuit</button><button data-k="pulse">Pulse Defender</button><button data-k="rope">Rope Rally</button><button data-k="gradient">Gradient Drop</button><button data-k="horde">Glitch Horde</button><button data-k="flip">Flipside</button><button data-k="racer">Hire Racer</button><button data-k="surfers">Commute Runner</button><button data-k="cricket">Hire Cricket</button><button data-k="snake">Resume Snake</button><button data-k="photon">Photon Dash</button>
+        <button data-k="w_rush" class="on">🆕 Local Rush 3D</button><button data-k="w_grwm">🆕 GRWM 3D</button><button data-k="w_office">🆕 Black Office 3D</button><button data-k="w_shop">🆕 Tech Hustle 3D</button><button data-k="wfh">Home Office</button><button data-k="boss">Boss Alert</button><button data-k="jam">Jam Session</button><button data-k="grind">Rise &amp; Grind</button><button data-k="wake">Wake Up Rush</button><button data-k="metro">Metro Rush</button><button data-k="stairs">Career Ladder</button><button data-k="shop">VB24 Store</button><button data-k="apex">Apex Highway</button><button data-k="drift">Drift Circuit</button><button data-k="pulse">Pulse Defender</button><button data-k="rope">Rope Rally</button><button data-k="gradient">Gradient Drop</button><button data-k="horde">Glitch Horde</button><button data-k="flip">Flipside</button><button data-k="racer">Hire Racer</button><button data-k="surfers">Commute Runner</button><button data-k="cricket">Hire Cricket</button><button data-k="snake">Resume Snake</button><button data-k="photon">Photon Dash</button>
       </div>
-      <a class="gwin-screen" id="liveLink" href="games.html#wfh" aria-label="Play this game">
+      <a class="gwin-screen" id="liveLink" href="world.html#runner" aria-label="Play this game">
         <canvas id="liveCv" width="800" height="500"></canvas>
         <span class="gwin-play">▶ Tap to play</span>
       </a>
-      <div class="gwin-foot"><span id="liveName">Home Office</span><a href="games.html" class="btn btn-o">All 31 games</a></div>
+      <div class="gwin-foot"><span id="liveName">Local Rush 3D</span><div style="display:flex;gap:6px;flex-wrap:wrap"><a href="world.html" class="btn btn-o">🆕 3D World</a><a href="games.html" class="btn btn-g">All games</a></div></div>
     </div>
   </div>
 </header>
@@ -1218,6 +1218,7 @@ document.getElementById("aiBtn").onclick = async ()=>{
 </script>
 <script src="/games-core.js"></script>
 <script src="/neon-games.js"></script>
+<script src="/world-previews.js"></script>
 <script>
 (function(){
   var HG=window.HireGames;if(!HG)return;
@@ -1225,12 +1226,12 @@ document.getElementById("aiBtn").onclick = async ()=>{
   var ORDER=[].map.call(tabs.querySelectorAll("button"),function(b){return b.dataset.k}),NAMES={};
   [].forEach.call(tabs.querySelectorAll("button"),function(b){NAMES[b.dataset.k]=b.textContent});
   var inst={};ORDER.forEach(function(k){if(HG.GAMES[k])inst[k]=HG.GAMES[k]()});
-  var cur=ORDER[0],t0=performance.now(),visible=true,auto=true,switchAt=7000;
+  var WL={w_rush:"world.html#runner",w_grwm:"world.html#grwm",w_office:"world.html#office",w_shop:"world.html#shop"};var cur=ORDER[0],t0=performance.now(),visible=true,auto=true,switchAt=7000;
   // canvases are sized to their on-screen width so phones don't run out of canvas memory
   function fitCv(el,x){var w=el.clientWidth||400,d=Math.min(window.devicePixelRatio||1,2),pw=Math.min(1200,Math.max(160,Math.round(w*d))),k=pw/HG.W;
     if(el.width!==pw){el.width=pw;el.height=Math.round(HG.H*k)}x.setTransform(k,0,0,k,0,0)}
   function fit(){fitCv(cv,c)}fit();
-  function show(k){if(k===cur||!inst[k])return;cv.classList.add("swap");setTimeout(function(){cur=k;link.href="games.html#"+k;nm.textContent=NAMES[k];
+  function show(k){if(k===cur||!inst[k])return;cv.classList.add("swap");setTimeout(function(){cur=k;link.href=WL[k]||("games.html#"+k);nm.textContent=NAMES[k];
     [].forEach.call(tabs.children,function(b){b.classList.toggle("on",b.dataset.k===k)});cv.classList.remove("swap")},300)}
   tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;auto=false;show(b.dataset.k)});
   if("IntersectionObserver" in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(cv);

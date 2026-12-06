@@ -197,7 +197,7 @@ export function makeStage(canvas) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  const stage = { renderer, scene: null, camera: null, update: null, running: false };
+  const stage = { renderer, scene: null, camera: null, update: null, running: false, paused: false };
   function size() {
     const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false); if (stage.camera) { stage.camera.aspect = w / h; stage.camera.updateProjectionMatrix(); }
@@ -208,7 +208,7 @@ export function makeStage(canvas) {
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!stage.scene || !stage.camera || document.hidden) return;
-    if (stage.update) stage.update(dt);
+    if (stage.update && !stage.paused) stage.update(dt);
     renderer.render(stage.scene, stage.camera);
   }
   requestAnimationFrame(loop);
@@ -261,7 +261,11 @@ export function canvasTex(w, h, draw) {
 }
 
 export function disposeScene(scene) {
-  scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map) o.material.map.dispose(); });
+  scene.traverse(o => {
+    try { if (o.geometry) o.geometry.dispose(); } catch (e) {}
+    const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+    ms.forEach(m => { try { if (m.map && m.map.dispose) m.map.dispose(); } catch (e) {} });
+  });
 }
 
 /* ---------- tiny sound fx (no files) ---------- */

@@ -3,7 +3,7 @@ import { THREE, buildVansh, buildPerson, box, cyl, ball, at, mat, lights, swipeI
 
 const LANES = [-2.3, 0, 2.3];
 const THEMES = {
-  mumbai: { name: "Mumbai Local", sky: "#ffb27a", fog: "#ffc89a", ground: "#5a4a3c", hemi: "#ffd9b0", sun: "#ffe2bf", banner: "🇮🇳 Mumbai · Western Line" },
+  mumbai: { name: "Mumbai Local", sky: "#ffb27a", fog: "#ffc89a", ground: "#5a4a3c", hemi: "#ffd9b0", sun: "#ffe2bf", banner: "🛤️ Mumbai · Western Line" },
   nyc: { name: "NYC Subway", sky: "#0b0d14", fog: "#141824", ground: "#2a2a30", hemi: "#8aa4ff", sun: "#cfe0ff", banner: "🗽 New York · Uptown" },
 };
 const SWITCH_EVERY = 900;
@@ -220,7 +220,7 @@ export function start(stage, ui) {
   }
 
   const offInput = swipeInput(stage.renderer.domElement, a => {
-    if (!st.alive) return;
+    if (!st.alive || stage.paused) return;
     if (a === "left" && st.lane > 0) { st.lane--; beep(440, 0.05); }
     else if (a === "right" && st.lane < 2) { st.lane++; beep(440, 0.05); }
     else if (a === "up" && st.y <= 0.001) { st.vy = 9.2; st.slide = 0; beep(660, 0.07); }

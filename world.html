@@ -154,7 +154,7 @@ footer a{color:var(--txt)}
 <div id="play" role="application" aria-label="Game">
   <canvas id="cv"></canvas>
   <div id="layer"></div>
-  <div id="top"><div id="hud"></div><div style="display:flex;gap:8px"><span class="rbtn">🪙 <b data-coins>0</b></span><button class="rbtn" id="mute" aria-label="Sound">🔊</button><button class="rbtn" id="exit">✕ Exit</button></div></div>
+  <div id="top"><div id="hud"></div><div style="display:flex;gap:8px"><span class="rbtn">🪙 <b data-coins>0</b></span><button class="rbtn" id="pause" aria-label="Pause">⏸ Pause</button><button class="rbtn" id="mute" aria-label="Sound">🔊</button><button class="rbtn" id="exit">✕ Exit</button></div></div>
   <div id="banner"></div>
   <div id="toast"></div>
   <div id="dock"></div>
@@ -209,18 +209,31 @@ $("exit").onclick = exit;
 const paintMute = () => $("mute").textContent = ls("vhb3d_mute", false) ? "🔇" : "🔊";
 $("mute").onclick = () => { ss("vhb3d_mute", !ls("vhb3d_mute", false)); paintMute(); }; paintMute();
 
+/* pause / play */
+let pausePanel = false;
+function setPaused(p) {
+  if (stage) stage.paused = p;
+  const b = $("pause"); b.textContent = p ? "▶ Play" : "⏸ Pause"; b.setAttribute("aria-label", p ? "Play" : "Pause");
+  if (p) { $("pbox").innerHTML = `<h2>Paused ⏸</h2><p>Take a breath. Your game is waiting.</p><div class="acts"><button class="btn btn-o" id="presume">▶ Play</button><button class="btn btn-g" id="pback">Exit</button></div>`; $("panel").classList.add("on"); pausePanel = true; $("presume").onclick = () => setPaused(false); $("pback").onclick = exit; }
+  else if (pausePanel) { ui.hide(); pausePanel = false; }
+}
+$("pause").onclick = () => { if (!$("panel").classList.contains("on") || pausePanel) setPaused(!(stage && stage.paused)); };
+addEventListener("keydown", e => { if ((e.key === "p" || e.key === "P") && play.classList.contains("on")) $("pause").click(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && play.classList.contains("on") && stage && !stage.paused && !$("panel").classList.contains("on")) setPaused(true); });
+
 const GAMES = { runner: "/world/runner.js", grwm: "/world/grwm.js", office: "/world/office.js", shop: "/world/shop.js" };
 async function open(k) {
   if (!GAMES[k]) return;
   play.classList.add("on"); document.body.style.overflow = "hidden"; $("loading").textContent = "Loading 3D…";
   if (!stage) stage = makeStage($("cv"));
-  if (current) { current.dispose(); current = null; }
-  ui.hide(); ui.dock(""); $("layer").innerHTML = ""; lastHud = "";
+  if (current) { try { current.dispose(); } catch (e) { console.warn(e); } current = null; }
+  setPaused(false); ui.hide(); ui.dock(""); $("layer").innerHTML = ""; lastHud = "";
   try { const m = await import(GAMES[k]); current = m.start(stage, ui); $("loading").textContent = ""; gtag && gtag("event", "world_play", { game: k }); }
   catch (e) { console.error(e); $("loading").textContent = "Couldn't load this game. Check your connection and try again."; }
 }
 function exit() {
-  if (current) { current.dispose(); current = null; }
+  if (current) { try { current.dispose(); } catch (e) { console.warn(e); } current = null; }
+  setPaused(false);
   if (stage) stage.set(null, null, null);
   ui.hide(); ui.dock(""); $("layer").innerHTML = "";
   play.classList.remove("on"); document.body.style.overflow = ""; paintCoins();

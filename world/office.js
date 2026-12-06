@@ -25,7 +25,9 @@ const price = k => k === "desk" ? 40 : ITEMS[k].p;
 export function start(stage, ui) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color("#060608");
   const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 200);
-  lights(scene, { sky: "#8f8fa8", ground: "#0a0a0c", sun: "#ffffff", intensity: 1.6, pos: [6, 12, 8], shadowSize: 10 });
+  lights(scene, { sky: "#c9c9e0", ground: "#3a3a44", sun: "#ffffff", intensity: 2.8, pos: [6, 12, 8], shadowSize: 10 });
+  scene.add(new THREE.AmbientLight("#ffffff", 0.9));
+  for (const [x, z] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) { const l = new THREE.PointLight("#ffe2c4", 6, 9); l.position.set(x, 3.2, z); scene.add(l); }
 
   // room
   const fT = canvasTex(256, 256, (c, w, h) => { c.fillStyle = "#121216"; c.fillRect(0, 0, w, h); c.strokeStyle = "#1e1e24"; c.lineWidth = 3; c.strokeRect(1, 1, w - 2, h - 2); });
@@ -36,7 +38,7 @@ export function start(stage, ui) {
   const wl = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.6, N * S + 0.4), wm); wl.position.set(-HALF - 0.1, 1.8, 0); scene.add(wl);
   const strip = new THREE.MeshBasicMaterial({ color: O });
   [[0, 3.5, -HALF + 0.01, N * S, 0.04, 0.02], [-HALF + 0.01, 3.5, 0, 0.02, 0.04, N * S], [0, 0.05, -HALF + 0.01, N * S, 0.03, 0.02], [-HALF + 0.01, 0.05, 0, 0.02, 0.03, N * S]].forEach(([x, y, z, w, h, d]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), strip); m.position.set(x, y, z); scene.add(m); });
-  const glow = new THREE.PointLight(O, 6, 14); glow.position.set(-HALF + 1, 3, -HALF + 1); scene.add(glow);
+  const glow = new THREE.PointLight(O, 10, 14); glow.position.set(-HALF + 1, 3, -HALF + 1); scene.add(glow);
   // window with Mumbai skyline at night on back wall
   const sky = canvasTex(512, 200, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0b1030"); g.addColorStop(1, "#3a1a40"); c.fillStyle = g; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 22) { const bh = 40 + Math.random() * 120; c.fillStyle = "#0a0a12"; c.fillRect(x, h - bh, 20, bh); for (let y = h - bh + 6; y < h; y += 10) for (let k = 0; k < 3; k++) if (Math.random() < 0.4) { c.fillStyle = "#ffcf7a"; c.fillRect(x + 3 + k * 6, y, 3, 4); } } });
   const win = new THREE.Mesh(new THREE.PlaneGeometry(5, 1.9), new THREE.MeshBasicMaterial({ map: sky })); win.position.set(1.2, 2.1, -HALF + 0.02); scene.add(win);

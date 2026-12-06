@@ -1,4 +1,4 @@
-/* VarHB World: shared 3D engine, wallet, outfit and the low-poly Vansh character. */
+/* VarHB World: shared 3D engine, wallet, outfit and the low-poly Var character. */
 import * as THREE from "three";
 export { THREE };
 
@@ -42,7 +42,7 @@ export function at(o, x, y, z) { o.position.set(x, y, z); return o; }
 function shade(hex, f) { const c = new THREE.Color(hex); c.multiplyScalar(f); return "#" + c.getHexString(); }
 
 /* ---------- the character ---------- */
-const SKIN = "#9a6a48", HAIR = "#141110", LENS = "#08080a";
+const SKIN = "#f1dbc6", HAIR = "#5b3a24", LENS = "#08080a";
 
 export function buildVansh(outfit = getOutfit()) {
   const o = Object.assign({}, DEFAULT_OUTFIT, outfit);
@@ -114,8 +114,8 @@ export function buildVansh(outfit = getOutfit()) {
   const head = new THREE.Group(); head.position.y = 0.98; torso.add(head); P.head = head;
   const skull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.21, 1), mat(SKIN)); skull.scale.set(0.95, 1.12, 1); skull.position.y = 0.12; skull.castShadow = true; head.add(skull);
   head.add(at(box(0.3, 0.12, 0.26, SKIN), 0, -0.01, 0.02)); // jaw
-  head.add(at(box(0.18, 0.06, 0.1, shade(SKIN, 0.82)), 0, -0.04, 0.12)); // stubble shade
-  head.add(at(box(0.12, 0.018, 0.02, "#2a1a12"), 0, 0.02, 0.215)); // mustache
+  head.add(at(box(0.18, 0.06, 0.1, shade(SKIN, 0.88)), 0, -0.04, 0.12)); // stubble shade
+  head.add(at(box(0.12, 0.018, 0.02, "#6b4a30"), 0, 0.02, 0.215)); // mustache
   head.add(at(box(0.05, 0.08, 0.06, shade(SKIN, 0.95)), 0, 0.07, 0.21)); // nose
   head.add(at(ball(0.045, SKIN, 0), -0.205, 0.1, 0)); head.add(at(ball(0.045, SKIN, 0), 0.205, 0.1, 0));
   if (o.acc.includes("shades")) {
@@ -182,12 +182,12 @@ function animate(root, dt, mode, speed) {
 /* ---------- a simple non-player person (customers, commuters) ---------- */
 export function buildPerson(seed = 1) {
   const r = n => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 * n; };
-  const skins = ["#9a6a48", "#c18a62", "#6e4a33", "#e0b48f", "#8a5a3a"], tops = ["#c62828", "#1f3b73", "#2bd46b", "#7b4bd6", "#ffd23f", "#f4f4f6", "#ff6a00", "#4a4a55"];
+  const skins = ["#9a6a48", "#c18a62", "#6e4a33", "#e0b48f", "#8a5a3a", "#f1dbc6"], tops = ["#c62828", "#1f3b73", "#2bd46b", "#7b4bd6", "#ffd23f", "#f4f4f6", "#ff6a00", "#4a4a55"];
   const o = { hair: ["swept", "spiky", "buzz", "curly", "bun"][Math.floor(r(5))], top: ["tee", "shirt", "hoodie", "tee"][Math.floor(r(4))], topC: tops[Math.floor(r(tops.length))],
     bottom: ["jeans", "chinos", "joggers"][Math.floor(r(3))], bottomC: ["#1f3b73", "#4a4a55", "#d9b48f", "#111114"][Math.floor(r(4))], shoes: "sneaker", shoesC: ["#f4f4f6", "#111114"][Math.floor(r(2))], acc: r(1) < 0.3 ? ["bag"] : [] };
   const g = buildVansh(o);
   const skin = skins[Math.floor(r(skins.length))];
-  g.traverse(m => { if (m.isMesh && m.material && m.material.color && m.material.color.getHexString() === "9a6a48") m.material = mat(skin); });
+  g.traverse(m => { if (m.isMesh && m.material && m.material.color && m.material.color.getHexString() === new THREE.Color(SKIN).getHexString()) m.material = mat(skin); });
   return g;
 }
 
@@ -228,12 +228,12 @@ export function swipeInput(el, on) {
   const keys = e => {
     const k = e.key;
     if (["ArrowLeft", "a", "A"].includes(k)) on("left"); else if (["ArrowRight", "d", "D"].includes(k)) on("right");
-    else if (["ArrowUp", "w", "W", " "].includes(k)) on("up"); else if (["ArrowDown", "s", "S"].includes(k)) on("down");
+    else if (["ArrowUp", "w", "W", " "].includes(k)) on("up"); else if (["ArrowDown", "s", "S"].includes(k)) on("down"); else if (["b", "B", "Shift", "Enter"].includes(k)) on("double");
     else return; e.preventDefault();
   };
-  let sx = 0, sy = 0, st = 0, active = false;
+  let sx = 0, sy = 0, st = 0, active = false, lastTap = 0;
   const down = e => { active = true; sx = e.clientX; sy = e.clientY; st = performance.now(); };
-  const up = e => { if (!active) return; active = false; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { on("tap"); return; } if (Math.abs(dx) > Math.abs(dy)) on(dx > 0 ? "right" : "left"); else on(dy > 0 ? "down" : "up"); };
+  const up = e => { if (!active) return; active = false; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { const now = performance.now(); if (now - lastTap < 320) { lastTap = 0; on("double"); } else { lastTap = now; on("tap"); } return; } if (Math.abs(dx) > Math.abs(dy)) on(dx > 0 ? "right" : "left"); else on(dy > 0 ? "down" : "up"); };
   window.addEventListener("keydown", keys); el.addEventListener("pointerdown", down); window.addEventListener("pointerup", up);
   return () => { window.removeEventListener("keydown", keys); el.removeEventListener("pointerdown", down); window.removeEventListener("pointerup", up); };
 }

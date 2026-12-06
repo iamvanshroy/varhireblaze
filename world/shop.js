@@ -1,4 +1,4 @@
-/* Tech Hustle: run Vansh's gadget stall. Read what each customer wants, sell fast, restock smart and grow the business day by day. */
+/* Tech Hustle: run Var's gadget stall. Read what each customer wants, sell fast, restock smart and grow the business day by day. */
 import { THREE, buildVansh, buildPerson, box, cyl, ball, at, mat, lights, canvasTex, Wallet, ls, ss, best, beep, disposeScene } from "./core.js";
 
 const PRODUCTS = {
@@ -35,7 +35,7 @@ export function start(stage, ui) {
   for (const x of [-2.3, 2.3]) stall.add(at(box(0.15, 3.4, 0.15, "#2a2a31"), x, 1.7, 1.35));
   const awnT = canvasTex(256, 64, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? "#ff6a00" : "#111114"; c.fillRect(i * 32, 0, 32, h); } });
   const awn = new THREE.Mesh(new THREE.BoxGeometry(5, 0.1, 3.4), [mat("#111"), mat("#111"), new THREE.MeshStandardMaterial({ map: awnT }), mat("#111"), mat("#111"), mat("#111")]); awn.position.set(0, 3.45, -0.1); awn.rotation.x = 0.12; scene.add(awn);
-  const signT = canvasTex(512, 128, (c, w, h) => { c.fillStyle = "#0a0a0c"; c.fillRect(0, 0, w, h); c.shadowColor = "#ff6a00"; c.shadowBlur = 20; c.fillStyle = "#ffb070"; c.font = "bold 60px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("VANSH TECH ⚡", w / 2, h / 2); });
+  const signT = canvasTex(512, 128, (c, w, h) => { c.fillStyle = "#0a0a0c"; c.fillRect(0, 0, w, h); c.shadowColor = "#ff6a00"; c.shadowBlur = 20; c.fillStyle = "#ffb070"; c.font = "bold 60px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("VAR TECH ⚡", w / 2, h / 2); });
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.9), new THREE.MeshBasicMaterial({ map: signT })); sign.position.set(0, 3.0, -1.48); scene.add(sign);
   const shelfY = [1.1, 1.75, 2.4];
   shelfY.forEach(y => stall.add(at(box(4.2, 0.05, 0.5, "#2a2a31"), 0, y, -1.3)));
@@ -51,7 +51,7 @@ export function start(stage, ui) {
     for (let i = 0; i < 3; i++) { const h = 6 + Math.random() * 8; const m = at(box(5, h, 4, "#121218"), sx * (5 + i * 5), h / 2, -7 - i); scene.add(m); }
   }
 
-  // Vansh behind the counter
+  // Var behind the counter
   const vansh = buildVansh(); vansh.position.set(0, 0, 0.1); scene.add(vansh);
 
   camera.position.set(0, 3.2, 8.2); camera.lookAt(0, 1.4, 0);
@@ -136,6 +136,6 @@ export function start(stage, ui) {
   }
   stage.set(scene, camera, update);
   dock();
-  ui.intro({ title: "Tech Hustle ⚡", text: `Day ${S.day} at Vansh Tech. Customers show what they want in a bubble: tap that gadget to sell it before their patience runs out. Fast sales earn tips. Restock with your cash. Every ₹10 in sales = 1 🪙.`, goText: `Open shop ▶`, go: startDay });
+  ui.intro({ title: "Tech Hustle ⚡", text: `Day ${S.day} at Var Tech. Customers show what they want in a bubble: tap that gadget to sell it before their patience runs out. Fast sales earn tips. Restock with your cash. Every ₹10 in sales = 1 🪙.`, goText: `Open shop ▶`, go: startDay });
   return { dispose() { ss("vhb3d_shop", S); layer.innerHTML = ""; ui.dock(""); disposeScene(scene); } };
 }

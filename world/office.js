@@ -64,7 +64,7 @@ export function start(stage, ui) {
   draw(); save();
   if (offline > 0) { Wallet.add(offline); setTimeout(() => ui.toast(`Your office earned <b>+${offline} 🪙</b> while you were away`), 600); }
 
-  // Vansh
+  // Var
   const vansh = buildVansh(); scene.add(vansh);
   let goal = null, wait = 0, typing = false;
   function pickGoal() {
@@ -114,7 +114,7 @@ export function start(stage, ui) {
     layout.acc = (layout.acc || 0) + rate() * dt / 60; earnT += dt;
     if (layout.acc >= 1) { const n = Math.floor(layout.acc); layout.acc -= n; Wallet.add(n); }
     if (earnT > 5) { earnT = 0; save(); }
-    // Vansh AI
+    // Var AI
     if (goal) {
       const dx = goal.x - vansh.position.x, dz = goal.z - vansh.position.z, d = Math.hypot(dx, dz);
       if (d > 0.08 && wait <= 0) { const sp = 1.6 * dt; vansh.position.x += dx / d * Math.min(sp, d); vansh.position.z += dz / d * Math.min(sp, d); vansh.rotation.y = Math.atan2(dx, dz); vansh.animate(dt, "walk"); typing = false; }

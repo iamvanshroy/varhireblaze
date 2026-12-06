@@ -1,4 +1,4 @@
-/* GRWM: get ready with Vansh. Dress him up, save the look (it's used in every VarHB World game), or race the clock to match the look the day needs. */
+/* GRWM: get ready with Var. Dress him up, save the look (it's used in every VarHB World game), or race the clock to match the look the day needs. */
 import { THREE, buildVansh, box, cyl, ball, at, mat, lights, orbit, canvasTex, Wallet, OPTIONS, COLORS, getOutfit, saveOutfit, beep, disposeScene } from "./core.js";
 
 const LOOKS = [

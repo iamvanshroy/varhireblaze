@@ -522,7 +522,7 @@ NEW.flip=function(){
   return S;
 };
 
-/* ---------- Vansh: the VarHireBlaze character (cartoon, drawn in code) ----------
+/* ---------- Var: the VarHireBlaze character (cartoon, drawn in code) ----------
    Swept-back black hair, black sunglasses, light stubble, grey knit sweater, chain. */
 var SKIN="#f3dcc4",SKIN2="#e2bfa0",HAIR="#5b3a24",SWEAT="#5f5a57",SWEAT2="#4a4643";
 function varHead(c,x,y,r,mood,t){ // centre of head
@@ -583,7 +583,7 @@ function officeWall(c,col1,col2){var g=c.createLinearGradient(0,0,0,H);g.addColo
 NEW.boss=function(){
   var S={};
   S.title="Boss Alert";S.keys="Hold <kbd>Space</kbd> / hold the screen to chill on your phone · let go to look busy";
-  S.intro="Vansh wants a break. Hold to scroll memes and earn chill points. Watch the glass door: when a shadow shows up, let go and look busy before the boss peeks in. 3 strikes and you're in a meeting.";
+  S.intro="Var wants a break. Hold to scroll memes and earn chill points. Watch the glass door: when a shadow shows up, let go and look busy before the boss peeks in. 3 strikes and you're in a meeting.";
   S.reset=function(){S.t=0;S.slack=false;S.score=0;S.coins=0;S.strikes=0;S.combo=0;S.ev=null;S.next=2.5;S.parts=[];S.txt=[];S.lvl=1;S.anim=0;S.caught=0};
   S.press=function(on){S.slack=on};S.action=function(){};
   S.hud=function(){return["<b>"+(S.score|0)+"</b> chill · "+"❌".repeat(S.strikes)+"⬜".repeat(Math.max(0,3-S.strikes))+" · 🪙 <b>"+S.coins+"</b>","Best <b>"+best("boss",S.score)+"</b>"]};
@@ -639,7 +639,7 @@ NEW.boss=function(){
 NEW.jam=function(){
   var S={},LN=4,LW=120,X0=(W-LN*LW)/2,PY=380,CL=70;
   S.title="Jam Session";S.keys="Change lane: <kbd>←</kbd> <kbd>→</kbd> · Touch: tap left or right side";
-  S.intro="Morning rush, every lane stops and starts. Hop into whichever lane is moving, but only where there's a gap. If Vansh's frustration meter fills up, the day's over.";
+  S.intro="Morning rush, every lane stops and starts. Hop into whichever lane is moving, but only where there's a gap. If Var's frustration meter fills up, the day's over.";
   function flow(l){var b=S.base,ph=S.ph[l];var v=b*(0.55+0.45*Math.sin(S.t*S.fq[l]+ph));if(Math.sin(S.t*S.fq[l]*0.37+ph*2)>0.72)v*=0.08;return Math.max(0,v)}
   S.reset=function(){S.t=0;S.base=150;S.lane=1;S.px=X0+LW*1.5;S.dist=0;S.fr=0;S.coins=0;S.parts=[];S.txt=[];S.honk=0;S.ph=[];S.fq=[];S.cars=[];S.pos=0;S.coinsL=[];
     for(var l=0;l<LN;l++){S.ph.push(rand(0,6));S.fq.push(rand(0.25,0.6));S.cars.push([]);for(var k=0;k<14;k++)S.cars[l].push({y:k*rand(95,150)-600,col:["#3de8ff","#a66bff","#f4f4f6","#2bd46b","#ffd23f","#ff3d5e","#8a8f9c"][(Math.random()*7)|0]})}
@@ -685,7 +685,7 @@ NEW.jam=function(){
     c.fillStyle="#333";rr(c,86,44,86,14,7);c.fill();c.fillStyle=S.fr>70?RED:S.fr>35?GOLD:GRN;rr(c,86,44,86*S.fr/100,14,7);c.fill();label(c,"FRUSTRATION",129,30,10,MUT);
     var clock=8*60+20+(S.dist/40|0),hh=(clock/60|0)%24,mm=clock%60;label(c,(hh>12?hh-12:hh)+":"+("0"+mm).slice(-2)+" AM",W-80,30,18,TXT);
     stepText(c,S.txt,1/60)};
-  S.over=function(){return overObj("Road rage!",(S.dist|0)+" m","Vansh gave up on the jam. "+S.coins+" coins collected.",S.dist,S.coins)};
+  S.over=function(){return overObj("Road rage!",(S.dist|0)+" m","Var gave up on the jam. "+S.coins+" coins collected.",S.dist,S.coins)};
   S.preview=HG.livePreview(S,function(s){if(Math.random()<0.04){var lf=[];for(var l=0;l<4;l++)lf.push(flow(l));var bestL=s.lane;for(l=Math.max(0,s.lane-1);l<=Math.min(3,s.lane+1);l++)if(lf[l]>lf[bestL]*1.3&&!blocked(l))bestL=l;if(bestL!==s.lane)move(bestL>s.lane?1:-1)}s.fr=Math.min(s.fr,60)});
   return S;
 };
@@ -792,7 +792,7 @@ NEW.wake=function(){
   var POOL=[["🪥","Toothbrush"],["👔","Shirt"],["🧦","Socks"],["🍞","Toast"],["☕","Coffee"],["🔑","Keys"],["👛","Wallet"],["📱","Phone"],["🎒","Bag"],["👟","Shoes"],["🪪","ID card"],["🔌","Charger"],["☂️","Umbrella"],["💻","Laptop"]];
   var SLOTS=[[250,120],[370,110],[500,120],[640,120],[300,230],[450,240],[600,240],[730,250],[330,360],[480,380],[630,370],[740,400]];
   S.title="Wake Up Rush";S.keys="Tap to wake up, then tap the items on the checklist <b>in order</b> · Keys <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd>";
-  S.intro="The alarm is screaming and the office opens at 9:00. Wake Vansh up, then grab everything on the checklist in the right order: brush, dress, eat, keys, bag. Wrong item? Lost minutes. Every day the list gets longer and the clock gets faster.";
+  S.intro="The alarm is screaming and the office opens at 9:00. Wake Var up, then grab everything on the checklist in the right order: brush, dress, eat, keys, bag. Wrong item? Lost minutes. Every day the list gets longer and the clock gets faster.";
   S.reset=function(){S.t=0;S.day=0;S.score=0;S.coins=0;S.parts=[];S.txt=[];S.anim=0;nextDay()};
   function nextDay(){S.day++;S.phase="alarm";S.wakeTaps=0;S.min=7*60+30;S.rate=Math.min(6,2.1+S.day*0.45);S.done=0;S.shake=0;S.commute=0;
     var n=Math.min(9,2+S.day),pick=POOL.slice().sort(function(){return Math.random()-.5});S.list=pick.slice(0,n);var decoy=pick.slice(n,n+Math.min(3,1+S.day));
@@ -830,7 +830,7 @@ NEW.wake=function(){
     var late=S.min>8*60+40;c.fillStyle=late?RED:"#fff";c.font="700 30px 'Space Grotesk',Inter,sans-serif";c.textAlign="left";c.textBaseline="alphabetic";c.fillText(clock(S.min),214,40);label(c,"office opens 9:00",268,58,11,MUT);
     if(S.phase==="commute"){c.fillStyle="rgba(0,0,0,"+Math.min(.6,S.commute*.5)+")";c.fillRect(0,0,W,H);label(c,"Day "+S.day+" ✓ Made it!",W/2,H/2,30,GOLD)}
     stepSparks(c,S.parts,1/60,200);stepText(c,S.txt,1/60)};
-  S.over=function(){return overObj("Late for work! 😴",S.score+"","Vansh made it through "+(S.day-1)+" morning"+(S.day===2?"":"s")+" before missing 9:00.",S.score,S.coins)};
+  S.over=function(){return overObj("Late for work! 😴",S.score+"","Var made it through "+(S.day-1)+" morning"+(S.day===2?"":"s")+" before missing 9:00.",S.score,S.coins)};
   S.preview=HG.livePreview(S,function(s){if(s.phase==="alarm"){if(Math.random()<0.08)wake();return}if(s.phase!=="go"||Math.random()>0.06)return;var need=s.list[s.done];if(!need)return;var i=-1;s.items.forEach(function(it,k){if(it.n===need[1])i=k});tapItem(i)});
   return S;
 };
@@ -839,7 +839,7 @@ NEW.wake=function(){
 NEW.metro=function(){
   var S={},GY=400,PX=170;
   S.title="Metro Rush";S.keys="Tap / <kbd>Space</kbd> / <kbd>↑</kbd> to jump · hold for a higher jump";
-  S.intro="The 8:42 metro is already on the platform and the doors are about to close. Vansh sprints down the platform. Jump over bags, wet floors and slow walkers. Every stumble costs time. Miss the doors and you're late.";
+  S.intro="The 8:42 metro is already on the platform and the doors are about to close. Var sprints down the platform. Jump over bags, wet floors and slow walkers. Every stumble costs time. Miss the doors and you're late.";
   var OB=[{k:"bag",w:34,h:30},{k:"wet",w:60,h:8},{k:"walker",w:30,h:72},{k:"cart",w:50,h:40},{k:"pigeon",w:24,h:18}];
   S.reset=function(){S.t=0;S.st=0;S.score=0;S.coins=0;S.parts=[];S.txt=[];S.y=0;S.vy=0;S.hold=false;S.run=0;S.slow=0;S.newStation()};
   S.newStation=function(){S.st++;S.x=0;S.speed=300+S.st*22;S.len=2200+S.st*350;S.time=S.len/S.speed*1.42-Math.min(2,S.st*0.12);S.timer=S.time;S.obs=[];S.coinsW=[];S.phase="run";S.board=0;
@@ -876,13 +876,13 @@ NEW.metro=function(){
       else if(o.k==="cart"){c.fillStyle="#9aa0b0";c.fillRect(sx,GY-o.h,o.w,o.h-10);c.fillStyle="#333";c.beginPath();c.arc(sx+10,GY-6,6,0,7);c.arc(sx+o.w-10,GY-6,6,0,7);c.fill()}
       else{c.fillStyle="#8a8a96";c.beginPath();c.ellipse(sx+12,GY-9,12,8,0,0,7);c.fill();c.beginPath();c.arc(sx+22,GY-16,5,0,7);c.fill()}});
     S.coinsW.forEach(function(cn){if(cn.got)return;var sx=PX+(cn.x-S.x);if(sx>-20&&sx<W+20)coinIcon(c,sx,GY-cn.y,9,t)});
-    // Vansh
+    // Var
     if(!(S.phase==="board"&&S.board>0.5)){var bx=S.phase==="board"?PX+S.board*260:PX;varBody(c,bx,GY-S.y,0.95,S.y>0?"stand":"run",S.run*0.35,S.slow>0?"o":S.timer<2?"angry":"happy")}
     // timer bar
     var f=Math.max(0,S.timer/S.time);c.fillStyle="rgba(0,0,0,.5)";rr(c,W/2-160,12,320,14,7);c.fill();c.fillStyle=f>0.4?GRN:f>0.2?GOLD:RED;rr(c,W/2-160,12,320*f,14,7);c.fill();label(c,"Doors close in "+Math.max(0,S.timer).toFixed(1)+"s",W/2,42,13,"#fff");
     var prog=Math.min(1,S.x/S.len);c.fillStyle="rgba(255,255,255,.15)";c.fillRect(W/2-160,52,320,3);c.fillStyle="#ff6a00";c.fillRect(W/2-160,52,320*prog,3);
     stepSparks(c,S.parts,1/60,200);stepText(c,S.txt,1/60)};
-  S.over=function(){return overObj("Missed the metro! 🚇",S.score+"","Vansh caught "+(S.st-1)+" train"+(S.st===2?"":"s")+" before the doors won.",S.score,S.coins)};
+  S.over=function(){return overObj("Missed the metro! 🚇",S.score+"","Var caught "+(S.st-1)+" train"+(S.st===2?"":"s")+" before the doors won.",S.score,S.coins)};
   S.preview=HG.livePreview(S,function(s){s.obs.forEach(function(o){var d=o.x-s.x;if(d>40&&d<95&&s.y===0)jump()})});
   return S;
 };
@@ -921,7 +921,7 @@ NEW.stairs=function(){
     label(c,title(S.top).toUpperCase(),W/2,52,20,GOLD);
     c.fillStyle="rgba(255,255,255,.05)";c.fillRect(0,0,W/2,H);label(c,"◀",40,H-30,22,"rgba(255,255,255,.25)");label(c,"▶",W-40,H-30,22,"rgba(255,255,255,.25)");
     stepSparks(c,S.parts,1/60,200);stepText(c,S.txt,1/60)};
-  S.over=function(){return overObj("Fell off the ladder!",S.top+" floors","Vansh climbed to "+title(S.top)+". Not bad for a fresher.",S.top,S.coins)};
+  S.over=function(){return overObj("Fell off the ladder!",S.top+" floors","Var climbed to "+title(S.top)+". Not bad for a fresher.",S.top,S.coins)};
   S.preview=HG.livePreview(S,function(s){if(Math.random()<0.25){var nx=s.steps[s.i+1];if(nx)step(nx.d)}});
   return S;
 };
@@ -940,14 +940,14 @@ function vbPack(c,p,x,y,s,t){c.save();c.translate(x,y);c.scale(s,s);var A=p.a,B=
   else if(p.t==="cup"){c.fillStyle=A;c.beginPath();c.moveTo(-24,-28);c.lineTo(24,-28);c.lineTo(18,30);c.lineTo(-18,30);c.closePath();c.fill();c.fillStyle="#eee";c.fillRect(-26,-32,52,6)}
   else if(p.t==="carton"){c.fillStyle=A;c.fillRect(-20,-24,40,56);c.beginPath();c.moveTo(-20,-24);c.lineTo(0,-40);c.lineTo(20,-24);c.fill();c.fillStyle=B;c.fillRect(-20,14,40,8)}
   else{c.fillStyle=A;rr(c,-13,-28,26,60,8);c.fill();c.fillStyle="#1d6fb8";c.fillRect(-6,-38,12,10);c.fillStyle=B;c.fillRect(-13,0,26,12)}
-  // VB branding + Vansh's face
+  // VB branding + Var's face
   var fy=p.t==="bar"?0:-6;if(p.t==="bar"){faceBadge(c,-8,0,10);c.fillStyle=B;c.font="800 13px 'Space Grotesk',Inter,sans-serif";c.textAlign="left";c.textBaseline="middle";c.fillText("VB",5,1)}
   else{faceBadge(c,0,fy,p.t==="bottle"?9:12);c.fillStyle="#0b0b0b";rr(c,-14,fy+13,28,13,4);c.fill();c.fillStyle="#ff6a00";c.font="800 10px 'Space Grotesk',Inter,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("VB",0,fy+20)}
   c.restore()}
 NEW.shop=function(){
   var S={},COLS=4,ROWS=3,X0=290,Y0=88,CW=124,CH=128;
   S.title="VB24 Store";S.keys="Tap the products on the shopping list · Keys <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd>, <kbd>=</kbd>";
-  S.intro="Vansh's flatmates sent a shopping list and VB24 Store closes soon. Grab exactly what's on the list (soft drinks, chips, bread, chocolate, cookies, noodles and more) before the timer runs out. Wrong item? Put it back and lose time. Every customer brings a longer list.";
+  S.intro="Var's flatmates sent a shopping list and VB24 Store closes soon. Grab exactly what's on the list (soft drinks, chips, bread, chocolate, cookies, noodles and more) before the timer runs out. Wrong item? Put it back and lose time. Every customer brings a longer list.";
   S.reset=function(){S.t=0;S.cust=0;S.score=0;S.coins=0;S.parts=[];S.txt=[];S.combo=0;nextList()};
   function nextList(){S.cust++;var n=Math.min(8,2+S.cust),pool=VB24.map(function(_,i){return i}).sort(function(){return Math.random()-.5});S.need={};var types=pool.slice(0,Math.min(5,1+Math.ceil(S.cust/1.5)));
     for(var k=0;k<n;k++){var it=types[k%types.length];S.need[it]=(S.need[it]||0)+1}S.order=Object.keys(S.need).map(Number);S.shelf=VB24.map(function(_,i){return i}).sort(function(){return Math.random()-.5});
@@ -974,14 +974,14 @@ NEW.shop=function(){
     c.fillStyle="#fffdf4";rr(c,18,72,240,300,10);c.fill();c.fillStyle="#e0d9c0";for(var ly=110;ly<360;ly+=26)c.fillRect(28,ly,220,1);
     c.fillStyle="#1b1b22";c.font="700 16px Inter,sans-serif";c.textAlign="left";c.textBaseline="middle";c.fillText("🛒 Shopping list #"+S.cust,30,92);
     S.order.forEach(function(id,k){var y=122+k*26,left=S.need[id],done=left<=0;c.globalAlpha=done?0.4:1;vbPack(c,VB24[id],44,y,0.32,t);c.fillStyle=done?"#2b8a4b":"#1b1b22";c.font=(done?"500 ":"700 ")+"14px Inter,sans-serif";c.fillText((done?"✓ ":"")+VB24[id].n,64,y);if(!done){c.fillStyle="#ff6a00";c.textAlign="right";c.fillText("×"+left,244,y);c.textAlign="left"}c.globalAlpha=1});
-    // flying to basket + Vansh with basket
+    // flying to basket + Var with basket
     varBody(c,130,470,0.75,"stand",0,S.timer<3?"angry":"happy");c.fillStyle="#ff6a00";rr(c,150,410,50,30,6);c.fill();c.strokeStyle="#ff6a00";c.lineWidth=3;c.beginPath();c.arc(175,410,18,Math.PI,0);c.stroke();
     S.fly.forEach(function(f){var e=f.t*f.t,x=f.x+(175-f.x)*e,y=f.y+(415-f.y)*e-Math.sin(f.t*Math.PI)*80;vbPack(c,VB24[f.id],x,y,0.6*(1-f.t*0.5),t)});
     // timer
     var fr=Math.max(0,S.timer/S.time);c.fillStyle="rgba(0,0,0,.5)";rr(c,290,474,COLS*CW,12,6);c.fill();c.fillStyle=fr>0.4?GRN:fr>0.2?GOLD:RED;rr(c,290,474,COLS*CW*fr,12,6);c.fill();
     if(S.phase==="pay"){c.fillStyle="rgba(0,0,0,"+Math.min(.55,S.pay*.6)+")";c.fillRect(0,0,W,H);label(c,"🧾 Paid · next customer",W/2,H/2,28,GOLD)}
     stepSparks(c,S.parts,1/60,200);stepText(c,S.txt,1/60)};
-  S.over=function(){return overObj("Store's closing! 🏪",S.score+"","Vansh served "+(S.cust-1)+" shopping list"+(S.cust===2?"":"s")+" at VB24 Store.",S.score,S.coins)};
+  S.over=function(){return overObj("Store's closing! 🏪",S.score+"","Var served "+(S.cust-1)+" shopping list"+(S.cust===2?"":"s")+" at VB24 Store.",S.score,S.coins)};
   S.preview=HG.livePreview(S,function(s){if(s.phase!=="shop"||Math.random()>0.07)return;var i=-1;s.shelf.forEach(function(id,k){if(s.need[id]>0&&i<0)i=k});grab(i)});
   return S;
 };
@@ -999,7 +999,7 @@ var INFO=[
 ];
 var OFFICE=[
   {k:"boss",name:"Boss Alert",tag:"Reflex · office",desc:"Slack off on your phone, but look busy before the boss peeks in.",unit:"chill",ach:[600,"Never Caught","Score 600 in Boss Alert"]},
-  {k:"jam",name:"Jam Session",tag:"Traffic jam",desc:"Hop into the moving lane before the morning jam drives Vansh mad.",unit:"m",ach:[800,"Lane Hopper","Drive 800 m in Jam Session"]},
+  {k:"jam",name:"Jam Session",tag:"Traffic jam",desc:"Hop into the moving lane before the morning jam drives Var mad.",unit:"m",ach:[800,"Lane Hopper","Drive 800 m in Jam Session"]},
   {k:"wfh",name:"Home Office Hustle",tag:"Multitasking",desc:"Meeting, coffee, plant, cat, delivery. Keep all five alive.",unit:"pts",ach:[900,"WFH Pro","Score 900 in Home Office Hustle"]},
   {k:"grind",name:"Rise & Grind",tag:"Treadmill tapper",desc:"Tap to keep up with the treadmill. Coffee helps.",unit:"m",ach:[400,"Morning Person","Run 400 m in Rise & Grind"]},
   {k:"wake",name:"Wake Up Rush",tag:"Morning routine",desc:"Bed to office before 9:00. Grab the checklist items in order.",unit:"pts",ach:[400,"Early Bird","Score 400 in Wake Up Rush"]},

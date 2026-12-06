@@ -1,5 +1,5 @@
 /* Local Rush: an original 3-lane runner. Dodge Mumbai locals, then ride on to the NYC subway. */
-import { THREE, buildVansh, buildPerson, box, cyl, ball, at, mat, lights, swipeInput, canvasTex, Wallet, best, getBest, beep, disposeScene } from "./core.js";
+import { THREE, ls, ss, buildVansh, buildPerson, box, cyl, ball, at, mat, lights, swipeInput, canvasTex, Wallet, best, getBest, beep, disposeScene } from "./core.js";
 
 const LANES = [-2.3, 0, 2.3];
 const THEMES = {
@@ -84,9 +84,29 @@ export function start(stage, ui) {
   const sleepers = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.08, 0.28), mat("#4a3a2c"), 3 * 70); sleepers.receiveShadow = true; scene.add(sleepers);
   const dummy = new THREE.Object3D();
 
+  // Airbag Board: a glowing safety board that absorbs one crash
+  const boardG = new THREE.Group();
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.08, 1.7), new THREE.MeshStandardMaterial({ color: "#111114", metalness: 0.6, roughness: 0.3 })); boardG.add(deck);
+  const rim = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.05, 1.76), new THREE.MeshBasicMaterial({ color: "#ff6a00" })); rim.position.y = -0.04; boardG.add(rim);
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.02, 20), new THREE.MeshBasicMaterial({ color: "#ff9a3c", transparent: true, opacity: 0.35 })); pad.position.y = -0.12; boardG.add(pad);
+  const bubble = new THREE.Mesh(new THREE.SphereGeometry(1.25, 18, 12), new THREE.MeshBasicMaterial({ color: "#ff8a2c", transparent: true, opacity: 0.12, depthWrite: false })); bubble.position.y = 1.1; boardG.add(bubble);
+  const boardLight = new THREE.PointLight("#ff7a1a", 0, 5); boardLight.position.y = 0.2; boardG.add(boardLight);
+  boardG.visible = false; scene.add(boardG);
+  const BOARD_TIME = 12;
+  function useBoard() {
+    if (st.board > 0 || st.boards <= 0) { if (st.boards <= 0 && st.board <= 0) ui.toast("No Airbag Boards left · buy one for 100 🪙 on the game-over screen"); return; }
+    st.boards--; if (st.boards < ls("vhb3d_boards", 0)) ss("vhb3d_boards", st.boards);
+    st.board = BOARD_TIME; ui.banner("🛹 Airbag Board on!"); beep(523, 0.08, "triangle", 0.07); setTimeout(() => beep(784, 0.12, "triangle", 0.07), 80);
+  }
+  function hit() {
+    if (st.inv > 0) return false;
+    if (st.board > 0) { st.board = 0; st.inv = 1.3; ui.banner("💥 Airbag saved you!"); beep(220, 0.18, "sawtooth", 0.07); setTimeout(() => beep(660, 0.12, "triangle", 0.07), 120); return false; }
+    crash(); return true;
+  }
+
   // player
   let player = buildVansh(); scene.add(player); player.rotation.y = Math.PI;
-  const st = { lane: 1, x: 0, y: 0, vy: 0, slide: 0, speed: 14, dist: 0, coins: 0, alive: false, nextRow: 30, laneFree: [0, 0, 0], lastTheme: 0, t: 0 };
+  const st = { lane: 1, x: 0, y: 0, vy: 0, slide: 0, speed: 14, dist: 0, coins: 0, alive: false, nextRow: 30, laneFree: [0, 0, 0], lastTheme: 0, t: 0, board: 0, inv: 0, boards: 1 };
 
   const objs = []; // {mesh,z,lane,type,len,vz}
   const deco = []; // scenery {mesh,z,len}
@@ -205,7 +225,7 @@ export function start(stage, ui) {
 
   function reset() {
     objs.splice(0).forEach(o => scene.remove(o.mesh)); deco.splice(0).forEach(o => scene.remove(o.mesh));
-    Object.assign(st, { lane: 1, x: 0, y: 0, vy: 0, slide: 0, speed: 14, dist: 0, coins: 0, alive: true, nextRow: 40, laneFree: [0, 0, 0], lastTheme: 0, t: 0 });
+    Object.assign(st, { lane: 1, x: 0, y: 0, vy: 0, slide: 0, speed: 14, dist: 0, coins: 0, alive: true, nextRow: 40, laneFree: [0, 0, 0], lastTheme: 0, t: 0, board: 0, inv: 0, boards: 1 + ls("vhb3d_boards", 0) });
     decoNext = 0; poleNext = 0; theme = "mumbai"; setTheme("mumbai");
     scene.remove(player); player = buildVansh(); player.rotation.y = Math.PI; scene.add(player);
     for (let z = 0; z > -150; z -= 12) spawnDeco(z); for (let z = 0; z > -150; z -= 30) spawnPoles(z);
@@ -216,7 +236,8 @@ export function start(stage, ui) {
     st.alive = false; beep(140, 0.35, "sawtooth", 0.08);
     const earned = st.coins + Math.floor(st.dist / 100); Wallet.add(earned);
     const rec = best("runner", Math.floor(st.dist));
-    ui.over({ title: rec ? "New best! 🏆" : "Missed your stop! 🚉", lines: [`Distance <b>${Math.floor(st.dist)} m</b>`, `Coins picked <b>${st.coins}</b>`, `Earned <b>+${earned} 🪙</b>`, `Best <b>${getBest("runner")} m</b>`], again: () => { reset(); ui.hide(); } });
+    ui.over({ title: rec ? "New best! 🏆" : "Missed your stop! 🚉", lines: [`Distance <b>${Math.floor(st.dist)} m</b>`, `Coins picked <b>${st.coins}</b>`, `Earned <b>+${earned} 🪙</b>`, `Best <b>${getBest("runner")} m</b>`, `<button class="btn btn-g" id="buyBoard" style="margin-top:6px">🛹 Buy Airbag Board · 100 🪙 <span class="dim">(own ${ls("vhb3d_boards", 0)})</span></button>`], again: () => { reset(); ui.hide(); } });
+    const bb = document.getElementById("buyBoard"); if (bb) bb.onclick = () => { if (Wallet.spend(100)) { ss("vhb3d_boards", ls("vhb3d_boards", 0) + 1); bb.innerHTML = `🛹 Bought! · own ${ls("vhb3d_boards", 0)} · buy another (100 🪙)`; beep(880, 0.1, "triangle"); } else ui.toast("Need 100 🪙: keep running to earn more"); };
   }
 
   const offInput = swipeInput(stage.renderer.domElement, a => {
@@ -224,6 +245,7 @@ export function start(stage, ui) {
     if (a === "left" && st.lane > 0) { st.lane--; beep(440, 0.05); }
     else if (a === "right" && st.lane < 2) { st.lane++; beep(440, 0.05); }
     else if (a === "up" && st.y <= 0.001) { st.vy = 9.2; st.slide = 0; beep(660, 0.07); }
+    else if (a === "double") useBoard();
     else if (a === "down") { if (st.y > 0.05) st.vy = -16; st.slide = 0.75; beep(300, 0.06); }
   });
 
@@ -241,7 +263,11 @@ export function start(stage, ui) {
       st.x += (LANES[st.lane] - st.x) * Math.min(1, dt * 14);
       st.vy -= 26 * dt; st.y = Math.max(0, st.y + st.vy * dt); if (st.y === 0) st.vy = 0;
       st.slide = Math.max(0, st.slide - dt);
-      player.position.set(st.x, st.y, 0);
+      st.board = Math.max(0, st.board - dt); st.inv = Math.max(0, st.inv - dt);
+      const lift = st.board > 0 ? 0.28 : 0;
+      player.position.set(st.x, st.y + lift, 0);
+      boardG.visible = st.board > 0; if (boardG.visible) { boardG.position.set(st.x, st.y + 0.14, 0); boardG.rotation.z = (LANES[st.lane] - st.x) * -0.12; boardLight.intensity = 3 + Math.sin(st.t * 12) * 1; bubble.material.opacity = st.board < 2.5 ? (Math.sin(st.t * 18) > 0 ? 0.18 : 0.04) : 0.12; }
+      player.visible = st.inv > 0 ? Math.sin(st.t * 40) > 0 : true;
       // move world
       for (let i = objs.length - 1; i >= 0; i--) {
         const o = objs[i]; o.z += dz + o.vz * dt; o.mesh.position.z = o.z;
@@ -251,16 +277,16 @@ export function start(stage, ui) {
         const near = Math.abs(o.z) < o.len / 2 + 0.35;
         if (!near) continue;
         if (o.type === "coin") { if (Math.abs(st.y + 0.9 - o.cy) < 1.1) { st.coins++; beep(1046, 0.05, "square", 0.04); scene.remove(o.mesh); objs.splice(i, 1); } }
-        else if (o.type === "train") { crash(); break; }
-        else if (o.type === "barrier" && st.y < 0.7) { crash(); break; }
-        else if (o.type === "sign" && st.slide <= 0) { crash(); break; }
+        else if (o.type === "train") { if (hit()) break; }
+        else if (o.type === "barrier" && st.y < 0.7) { if (hit()) break; }
+        else if (o.type === "sign" && st.slide <= 0) { if (hit()) break; }
       }
       for (let i = deco.length - 1; i >= 0; i--) { const d = deco[i]; d.z += dz; d.mesh.position.z = d.z; if (d.z - d.len / 2 > 20) { scene.remove(d.mesh); deco.splice(i, 1); } }
       st.nextRow -= dz; if (st.nextRow <= 0) { spawnRow(-150); st.nextRow = Math.max(14, st.speed * (0.9 + Math.random() * 0.5)); }
       decoNext -= dz; if (decoNext <= 150 - 12) { spawnDeco(-150); decoNext += 12; }
       poleNext -= dz; if (poleNext <= 150 - 30) { spawnPoles(-150); poleNext += 30; }
       gravel[theme].offset.y += dz / 5;
-      ui.hud(`<span>🏃 <b>${Math.floor(st.dist)}</b> m</span><span>🪙 <b>${st.coins}</b></span><span class="dim">${THEMES[theme].name}</span>`);
+      ui.hud(`<span>🏃 <b>${Math.floor(st.dist)}</b> m</span><span>🪙 <b>${st.coins}</b></span><span>🛹 ${st.board > 0 ? "<b>" + Math.ceil(st.board) + "s</b>" : "×" + st.boards}</span><span class="dim">${THEMES[theme].name}</span>`);
     }
     // sleepers
     const off = (st.dist % 1.5);
@@ -279,7 +305,7 @@ export function start(stage, ui) {
   camera.position.set(0, 4.1, 7.2);
   stage.set(scene, camera, update);
   reset(); st.alive = false;
-  ui.intro({ title: "Local Rush 🚆", text: "Run the Mumbai local tracks, then ride on to the NYC subway. Swipe or use ← → to switch lanes, ↑ to jump barriers, ↓ to slide under signs. Watch for trains with headlights: they're coming at you.", go: () => { reset(); } });
+  ui.intro({ title: "Local Rush 🚆", text: "Run the Mumbai local tracks, then ride on to the NYC subway. Swipe or use ← → to switch lanes, ↑ to jump barriers, ↓ to slide under signs. <b>Double-tap</b> (or press B) to ride your 🛹 <b>Airbag Board</b>: it saves you from one crash. You get 1 free board every run.", go: () => { reset(); } });
 
   return { dispose() { offInput(); disposeScene(scene); } };
 }

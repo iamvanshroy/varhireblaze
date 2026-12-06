@@ -1,4 +1,4 @@
-/* 2D live previews of the new VarHB World 3D games, starring mini Vansh, for the homepage game window. */
+/* 2D live previews of the new VarHB World 3D games, starring mini Var, for the homepage game window. */
 (function () {
   "use strict";
   var HG = window.HireGames; if (!HG || !HG.varBody) return;
@@ -24,7 +24,7 @@
       c.fillStyle = nyc ? "#7b4bd6" : "#7a1f2b"; c.fillRect(tx - 95 * ts, ty - 60 * ts, 190 * ts, 60 * ts);
       c.fillStyle = "#1b2230"; c.fillRect(tx - 80 * ts, ty - 150 * ts, 70 * ts, 55 * ts); c.fillRect(tx + 10 * ts, ty - 150 * ts, 70 * ts, 55 * ts);
       c.fillStyle = "#fff6c0"; c.beginPath(); c.arc(tx - 60 * ts, ty - 30 * ts, 9 * ts, 0, 7); c.arc(tx + 60 * ts, ty - 30 * ts, 9 * ts, 0, 7); c.fill();
-      // Vansh running away from camera, hopping lanes
+      // Var running away from camera, hopping lanes
       var px = vx + Math.sin(t * 1.4) * 150, jump = Math.max(0, Math.sin(t * 3.1)) * 40;
       c.fillStyle = "rgba(0,0,0,.3)"; c.beginPath(); c.ellipse(px, H - 30, 34, 9, 0, 0, 7); c.fill();
       HG.varBody(c, px, H - 30 - jump, 1.15, "run", t, "happy");
@@ -42,7 +42,7 @@
       c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 6; c.beginPath(); c.moveTo(130, 130); c.lineTo(170, 110); c.stroke();
       // neon GRWM
       c.save(); c.shadowColor = O; c.shadowBlur = 24; c.strokeStyle = "#ffb070"; c.lineWidth = 4; c.font = "bold 64px Inter,system-ui,sans-serif"; c.strokeText("GRWM", 520, 120); c.restore();
-      // rug + Vansh posing, outfit swatch cycling
+      // rug + Var posing, outfit swatch cycling
       var k = Math.floor(t / 1.2) % outfits.length;
       c.fillStyle = O; c.beginPath(); c.ellipse(430, 440, 140, 28, 0, 0, 7); c.fill();
       c.fillStyle = outfits[k]; c.globalAlpha = 0.35; c.beginPath(); c.arc(430, 300, 120 + Math.sin(t * 4) * 6, 0, 7); c.fill(); c.globalAlpha = 1;
@@ -50,7 +50,7 @@
       // swatches
       outfits.forEach(function (col, i) { c.fillStyle = col; c.beginPath(); c.arc(640 + (i % 3) * 44, 300 + Math.floor(i / 3) * 44, 16, 0, 7); c.fill(); if (i === k) { c.strokeStyle = "#fff"; c.lineWidth = 3; c.stroke(); } });
       for (var s = 0; s < 6; s++) { var a = t * 2 + s; c.fillStyle = "#ffd23f"; c.font = "22px sans-serif"; c.fillText("✨", 430 + Math.cos(a) * 170, 280 + Math.sin(a * 1.3) * 120); }
-      tag(c, "NEW · 3D · Get Ready With Vansh");
+      tag(c, "NEW · 3D · Get Ready With Var");
     } };
   }
 
@@ -65,7 +65,7 @@
       // server rack + plant
       c.fillStyle = "#0d0d10"; c.fillRect(40, 180, 80, 190); for (var s = 0; s < 8; s++) { c.fillStyle = "#2a2a31"; c.fillRect(46, 190 + s * 22, 68, 14); c.fillStyle = (s + Math.floor(t * 4)) % 3 ? "#2bd46b" : O; c.fillRect(100, 195 + s * 22, 6, 4); }
       c.fillStyle = "#1b1b20"; c.fillRect(160, 330, 60, 60); for (var l = 0; l < 6; l++) { c.fillStyle = "#2f7a3a"; c.save(); c.translate(190, 330); c.rotate(-0.6 + l * 0.24); c.fillRect(-4, -90, 8, 90); c.restore(); }
-      // Vansh at desk, typing
+      // Var at desk, typing
       HG.varBody(c, 400, 400, 1.6, "sit", t, "focus");
       c.fillStyle = "#1b1b20"; c.fillRect(250, 395, 300, 18); c.fillRect(270, 413, 12, 80); c.fillRect(518, 413, 12, 80);
       c.fillStyle = "#0d0d10"; c.fillRect(300, 300, 90, 60); c.fillRect(410, 300, 90, 60); c.fillStyle = "#2bd46b"; c.fillRect(306, 306, 78, 48); c.fillStyle = "#7b4bd6"; c.fillRect(416, 306, 78, 48);
@@ -81,12 +81,12 @@
       c.fillStyle = "#0c0b14"; c.fillRect(0, 0, W, H); c.fillStyle = "#26262c"; c.fillRect(0, 400, W, 100);
       // awning
       for (var i = 0; i < 12; i++) { c.fillStyle = i % 2 ? O : "#111114"; c.fillRect(150 + i * 42, 60, 42, 40); }
-      c.fillStyle = "#0a0a0c"; c.fillRect(220, 110, 360, 54); c.save(); c.shadowColor = O; c.shadowBlur = 18; c.fillStyle = "#ffb070"; c.font = "bold 34px Inter,system-ui,sans-serif"; c.textAlign = "center"; c.fillText("VANSH TECH ⚡", 400, 150); c.restore();
+      c.fillStyle = "#0a0a0c"; c.fillRect(220, 110, 360, 54); c.save(); c.shadowColor = O; c.shadowBlur = 18; c.fillStyle = "#ffb070"; c.font = "bold 34px Inter,system-ui,sans-serif"; c.textAlign = "center"; c.fillText("VAR TECH ⚡", 400, 150); c.restore();
       for (var b = 0; b < 10; b++) { c.fillStyle = "hsl(38,100%," + (60 + Math.sin(t * 3 + b) * 15) + "%)"; c.beginPath(); c.arc(170 + b * 51, 104 + Math.sin(b / 9 * Math.PI) * 8, 5, 0, 7); c.fill(); }
       // shelves
       c.fillStyle = "#141419"; c.fillRect(170, 170, 460, 160); c.fillStyle = "#2a2a31"; c.fillRect(180, 230, 440, 6); c.fillRect(180, 290, 440, 6);
       c.font = "28px sans-serif"; wants.forEach(function (w, i) { c.fillText(w, 200 + i * 70, 225); c.fillText(wants[(i + 2) % 6], 215 + i * 70, 285); });
-      // Vansh behind counter
+      // Var behind counter
       HG.varBody(c, 330, 400, 1.5, "wave", t, "happy");
       c.fillStyle = "#1b1b22"; c.fillRect(160, 340, 480, 70); c.fillStyle = O; c.fillRect(160, 336, 480, 6);
       // customers with want bubbles

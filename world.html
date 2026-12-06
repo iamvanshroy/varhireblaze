@@ -6,8 +6,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4Q7RME10V1');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>VarHB World: free 3D games starring Vansh · Local Rush, GRWM, Black Office, Tech Hustle</title>
-<meta name="description" content="Free 3D browser games from VarHireBlaze: run from Mumbai locals to the NYC subway, get ready with Vansh, build an all-black dream office and run a gadget stall. No login, no download.">
+<title>VarHB World: free 3D games starring Var · Local Rush, GRWM, Black Office, Tech Hustle</title>
+<meta name="description" content="Free 3D browser games from VarHireBlaze: run from Mumbai locals to the NYC subway, get ready with Var, build an all-black dream office and run a gadget stall. No login, no download.">
 <link rel="canonical" href="https://varhireblaze.com/world.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#07070a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VarHireBlaze">
-<meta property="og:title" content="VarHB World: 3D games starring Vansh">
+<meta property="og:title" content="VarHB World: 3D games starring Var">
 <meta property="og:description" content="Mumbai local to NYC subway runner, GRWM dress-up, black office builder and a tech business sim. Free, no login.">
 <meta property="og:url" content="https://varhireblaze.com/world.html">
 <meta property="og:image" content="https://varhireblaze.com/og-image.png">
@@ -114,6 +114,7 @@ footer a{color:var(--txt)}
 .bubble.paid{background:var(--g);font-size:15px}.bubble.angry{background:#ffdddd}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);pointer-events:none}
 @media(max-width:760px){.hero{grid-template-columns:1fr}#heroCv{max-height:340px}}
+@media(max-width:560px){#hud{gap:5px;max-width:52%}#hud span{font-size:12px;padding:5px 9px}.rbtn{font-size:13px;padding:7px 10px}.rbtn .lbl{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
@@ -127,36 +128,36 @@ footer a{color:var(--txt)}
   <div class="hero">
     <div>
       <span class="tag">🆕 Just launched · VarHB World · 3D</span>
-      <h1>Vansh's world,<br><span class="o">now in 3D.</span></h1>
-      <p>Four new free games starring Vansh: run from Mumbai locals to the NYC subway, get ready for the day, build an all-black dream office and hustle gadgets at a night-market stall. No login. No download.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#runner" class="btn btn-o">▶ Play Local Rush</a><a href="#grwm" class="btn btn-g">👔 Style Vansh</a></div>
+      <h1>Var's world,<br><span class="o">now in 3D.</span></h1>
+      <p>Four new free games starring Var: run from Mumbai locals to the NYC subway, get ready for the day, build an all-black dream office and hustle gadgets at a night-market stall. No login. No download.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#runner" class="btn btn-o">▶ Play Local Rush</a><a href="#grwm" class="btn btn-g">👔 Style Var</a></div>
     </div>
-    <canvas id="heroCv" aria-label="3D Vansh character"></canvas>
+    <canvas id="heroCv" aria-label="3D Var character"></canvas>
   </div>
 
   <div class="grid">
     <a class="card" href="#runner"><div class="art" style="background:linear-gradient(160deg,#ff9a3c,#7a1f2b 60%,#141824)"><em>NEW</em>🚆</div><div class="bd"><small>Runner · Mumbai → NYC</small><h3>Local Rush</h3><p>Dodge Western Line locals, jump barriers and slide under chai signs, then ride on into the New York subway.</p><span class="btn btn-o">Play</span></div></a>
-    <a class="card" href="#grwm"><div class="art" style="background:linear-gradient(160deg,#3a2240,#17121a)"><em>NEW</em>👔</div><div class="bd"><small>Dress-up · GRWM</small><h3>Get Ready With Vansh</h3><p>Hair, fits, shoes and drip. Save a look you'll wear in every game, or beat the clock in the Ready by 9:00 challenge.</p><span class="btn btn-o">Play</span></div></a>
+    <a class="card" href="#grwm"><div class="art" style="background:linear-gradient(160deg,#3a2240,#17121a)"><em>NEW</em>👔</div><div class="bd"><small>Dress-up · GRWM</small><h3>Get Ready With Var</h3><p>Hair, fits, shoes and drip. Save a look you'll wear in every game, or beat the clock in the Ready by 9:00 challenge.</p><span class="btn btn-o">Play</span></div></a>
     <a class="card" href="#office"><div class="art" style="background:linear-gradient(160deg,#1b1b20,#060608)"><em>NEW</em>🏢</div><div class="bd"><small>Builder · idle</small><h3>Black Office</h3><p>Build an all-black dream office. Every desk, sofa and server rack earns coins per minute, even while you're away.</p><span class="btn btn-o">Play</span></div></a>
-    <a class="card" href="#shop"><div class="art" style="background:linear-gradient(160deg,#2b2a5c,#0c0b14)"><em>NEW</em>⚡</div><div class="bd"><small>Business sim</small><h3>Tech Hustle</h3><p>Run Vansh's gadget stall. Read what customers want, sell fast for tips, restock smart and grow day by day.</p><span class="btn btn-o">Play</span></div></a>
+    <a class="card" href="#shop"><div class="art" style="background:linear-gradient(160deg,#2b2a5c,#0c0b14)"><em>NEW</em>⚡</div><div class="bd"><small>Business sim</small><h3>Tech Hustle</h3><p>Run Var's gadget stall. Read what customers want, sell fast for tips, restock smart and grow day by day.</p><span class="btn btn-o">Play</span></div></a>
   </div>
 
   <section class="txt">
     <h2>About VarHB World</h2>
-    <p>VarHB World is a set of 3D browser games built from scratch for VarHireBlaze. Every model, from Vansh himself to the Mumbai local trains, the subway tunnel and the gadget stall, is made of simple low-poly shapes drawn live in your browser with WebGL, so the games load fast and work on most phones and laptops.</p>
-    <p>All four games share the same coin wallet as the rest of the VarHireBlaze games. Earn coins in Local Rush and Tech Hustle, spend them on furniture in Black Office, and the outfit you save in GRWM is the one Vansh wears everywhere.</p>
+    <p>VarHB World is a set of 3D browser games built from scratch for VarHireBlaze. Every model, from Var himself to the Mumbai local trains, the subway tunnel and the gadget stall, is made of simple low-poly shapes drawn live in your browser with WebGL, so the games load fast and work on most phones and laptops.</p>
+    <p>All four games share the same coin wallet as the rest of the VarHireBlaze games. Earn coins in Local Rush and Tech Hustle, spend them on furniture in Black Office, and the outfit you save in GRWM is the one Var wears everywhere.</p>
     <h2>Controls</h2>
     <p><b>Local Rush:</b> swipe, or use the arrow keys / WASD: left and right to change lanes, up to jump, down to slide. <b>GRWM and Black Office:</b> drag to turn the camera, pinch or scroll to zoom, tap to choose. <b>Tech Hustle:</b> tap the gadget the customer at the counter is asking for.</p>
     <p>Taking a break from the job hunt? When you're ready, run your CV through the free <a href="/#check" style="color:var(--o2)">AI resume tracker</a> or read tips on the <a href="/blog/index.html" style="color:var(--o2)">blog</a>.</p>
   </section>
 </main>
 
-<footer>© <span id="yr">2026</span> Vansh Roy · VarHireBlaze. VarHB World, its games and the Vansh character are original works by Vansh Roy. All rights reserved.<br><a href="/">Home</a> · <a href="/games.html">Games</a> · <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></footer>
+<footer>© <span id="yr">2026</span> Vansh Roy · VarHireBlaze. VarHB World, its games and the Var character are original works by Vansh Roy. All rights reserved.<br><a href="/">Home</a> · <a href="/games.html">Games</a> · <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></footer>
 
 <div id="play" role="application" aria-label="Game">
   <canvas id="cv"></canvas>
   <div id="layer"></div>
-  <div id="top"><div id="hud"></div><div style="display:flex;gap:8px"><span class="rbtn">🪙 <b data-coins>0</b></span><button class="rbtn" id="pause" aria-label="Pause">⏸ Pause</button><button class="rbtn" id="mute" aria-label="Sound">🔊</button><button class="rbtn" id="exit">✕ Exit</button></div></div>
+  <div id="top"><div id="hud"></div><div style="display:flex;gap:8px"><span class="rbtn">🪙 <b data-coins>0</b></span><button class="rbtn" id="pause" aria-label="Pause">⏸<span class="lbl"> Pause</span></button><button class="rbtn" id="mute" aria-label="Sound">🔊</button><button class="rbtn" id="exit" aria-label="Exit">✕<span class="lbl"> Exit</span></button></div></div>
   <div id="banner"></div>
   <div id="toast"></div>
   <div id="dock"></div>
@@ -170,7 +171,7 @@ import { THREE, makeStage, buildVansh, lights, paintCoins, ls, ss } from "/world
 document.getElementById("yr").textContent = new Date().getFullYear();
 paintCoins();
 
-/* ---------- hero: Vansh on a turntable ---------- */
+/* ---------- hero: Var on a turntable ---------- */
 (function hero() {
   const cv = document.getElementById("heroCv");
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
@@ -215,7 +216,7 @@ $("mute").onclick = () => { ss("vhb3d_mute", !ls("vhb3d_mute", false)); paintMut
 let pausePanel = false;
 function setPaused(p) {
   if (stage) stage.paused = p;
-  const b = $("pause"); b.textContent = p ? "▶ Play" : "⏸ Pause"; b.setAttribute("aria-label", p ? "Play" : "Pause");
+  const b = $("pause"); b.innerHTML = p ? "▶<span class=\"lbl\"> Play</span>" : "⏸<span class=\"lbl\"> Pause</span>"; b.setAttribute("aria-label", p ? "Play" : "Pause");
   if (p) { $("pbox").innerHTML = `<h2>Paused ⏸</h2><p>Take a breath. Your game is waiting.</p><div class="acts"><button class="btn btn-o" id="presume">▶ Play</button><button class="btn btn-g" id="pback">Exit</button></div>`; $("panel").classList.add("on"); pausePanel = true; $("presume").onclick = () => setPaused(false); $("pback").onclick = exit; }
   else if (pausePanel) { ui.hide(); pausePanel = false; }
 }

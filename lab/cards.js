@@ -5,8 +5,8 @@ VBLab.reg("cards",{mount:function(root,L){
    ["Coffee Mug","☕",0],["Sticky Note","🗒️",0],["Office Plant","🪴",0],["Laptop","💻",0],["Desk Lamp","💡",0],["Paper Clip","📎",0],["Headset","🎧",0],["Calendar","📅",0],["Stapler","🔩",0],["Rubber Duck","🦆",0],
    ["Swivel Chair","🪑",0],["Lunch Box","🍱",0],["Phone","📱",0],["Water Bottle","🧴",0],["Keyboard","⌨️",0],["Resume v12","📄",0],["Traffic Cone","🚧",0],["Treadmill","🏃",0],["Office Cat","🐈",0],["Wi-Fi Bar","📶",0],
    ["Photon Ship","🚀",1],["Apex Racer","🏎️",1],["Drift King","🛞",1],["Pulse Core","🔵",1],["Glitch Bot","👾",1],["Rope Hero","🪢",1],["Flip Cube","🧊",1],["Golden Offer","✉️",1],["Boss Shadow","👤",1],["Zoom Ninja","🥷",1],
-   ["Vansh (Focused)","😎",2],["Neon Dragon","🐉",2],["Interview Ace","🎯",2],["Midnight Coder","🌙",2],
-   ["Vansh (Legend)","👑",3],["The Dream Job","🏆",3]];
+   ["Var (Focused)","😎",2],["Neon Dragon","🐉",2],["Interview Ace","🎯",2],["Midnight Coder","🌙",2],
+   ["Var (Legend)","👑",3],["The Dream Job","🏆",3]];
   var col=L.ls("vb_cards",{}),packs=L.ls("vb_packs",0),day=L.today();
   if(L.ls("vb_cards_free","")!==day){packs+=1;L.ss("vb_cards_free",day);L.ss("vb_packs",packs);setTimeout(function(){L.toast("🎁 Your free daily pack is ready")},400)}
   function stat(i){var r=L.rng("card"+i);return{pwr:Math.floor(20+r()*50+CARDS[i][2]*15),chill:Math.floor(10+r()*60+CARDS[i][2]*10)}}

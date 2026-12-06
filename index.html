@@ -98,19 +98,31 @@ nav .btn{padding:8px 16px;font-size:13px}
 .stagewrap{margin-top:64px;perspective:1600px}
 .gwin{--p:0;max-width:980px;margin:0 auto;background:#0d0d12;border:1px solid var(--line);border-radius:calc(28px - 12px*var(--p));overflow:hidden;
  transform:rotateX(calc(18deg - 18deg*var(--p))) scale(calc(.9 + .1*var(--p)));transform-origin:50% 0;box-shadow:0 60px 140px -50px rgba(217,180,90,.55);transition:box-shadow .3s}
-.gwin-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#141419;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut)}
-.gwin-bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25)}.gwin-bar i:nth-child(2){background:#febc2e}.gwin-bar i:nth-child(3){background:#28c840}
-.gwin-bar span{margin-left:8px;font-weight:600;color:var(--txt)}
-.gwin-bar em{margin-left:auto;font-style:normal;font-weight:700;color:#2bd46b;display:flex;align-items:center;gap:6px;letter-spacing:.08em;font-size:11px}
-.gwin-tabs{display:flex;gap:6px;padding:10px 12px 0;overflow-x:auto;contain:paint;scrollbar-width:none}.gwin-tabs::-webkit-scrollbar{display:none}
-.gwin-tabs button{flex:none;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 12px Inter,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.2s}
-.gwin-tabs button:hover{color:var(--txt)}.gwin-tabs button.on{background:var(--txt);border-color:var(--txt);color:#000}
-.gwin-screen{position:relative;display:block;margin:10px 12px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.gwin-screen canvas{width:100%;height:auto;transition:opacity .35s ease}.gwin-screen canvas.swap{opacity:0}
-.gwin-play{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.18);padding:7px 15px;border-radius:999px;font-size:13px;font-weight:600;transition:.25s}
-.gwin-screen:hover .gwin-play{background:var(--o);color:#000;border-color:var(--o)}
+.gwin-bar{position:relative;display:flex;align-items:center;gap:14px;padding:10px 14px;background:linear-gradient(#1d1d24,#15151b);border-bottom:1px solid #000;font-size:12px;color:var(--mut)}
+.gwin-bar .tl{display:flex;gap:8px}.gwin-bar .tl i{width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.3)}.gwin-bar .tl i:nth-child(2){background:#febc2e}.gwin-bar .tl i:nth-child(3){background:#28c840}
+.gwin-bar svg{width:16px;height:16px;fill:none;stroke:#9a9aa6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sb-nav,.sb-r{display:flex;gap:4px}.sb-nav span,.sb-r span{display:grid;place-items:center;width:28px;height:24px;border-radius:6px}.sb-nav .off svg{stroke:#4a4a55}.sb-r{margin-left:auto}
+.url{position:absolute;left:50%;transform:translateX(-50%);width:min(46%,420px);height:28px;display:flex;align-items:center;justify-content:center;gap:6px;background:#0b0b0f;border:1px solid #2a2a33;border-radius:8px;color:#d6d6de;font:500 13px Inter,sans-serif}
+.gwin-bar .url .lock{position:static;flex:none;width:12px;height:12px;stroke:#d6d6de}.url .rl{position:absolute;right:9px;width:13px;height:13px}
+.mgrid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;grid-auto-flow:dense;gap:12px;padding:16px;
+ background:radial-gradient(circle at 15% 10%,rgba(217,180,90,.18),transparent 40%),radial-gradient(circle at 90% 85%,rgba(217,180,90,.14),transparent 45%),
+ conic-gradient(from 210deg at 70% 30%,#14120c,#0d0d12 25%,#17140c 50%,#0d0d12 75%,#14120c)}
+.mgrid::before{content:"";grid-column:1;grid-row:1;width:0;padding-bottom:100%}
+.mt{position:relative;display:block;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#1a1a20;box-shadow:0 6px 16px rgba(0,0,0,.45);transition:transform .25s var(--ease),box-shadow .25s}
+.mgrid>.mt:first-of-type{grid-row:1;grid-column:1}
+.mt.big{grid-column:span 2;grid-row:span 2}
+.mt canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mt>b{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font:700 12px Inter,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transform:translateY(6px);transition:.25s}
+.mt.big>b{font-size:15px;padding:30px 14px 12px;opacity:1;transform:none}
+.mt:hover{transform:scale(1.05);z-index:2;box-shadow:0 0 0 2px var(--o),0 14px 30px rgba(0,0,0,.6)}.mt:hover>b{opacity:1;transform:none}
+.mt-new{position:absolute;top:8px;left:8px;background:#2bd46b;color:#04170b;font:800 10px Inter,sans-serif;letter-spacing:.06em;padding:3px 7px;border-radius:999px}
+.mt-logo{display:flex;flex-direction:column;background:#f5f5f7;color:#0b0b0f}
+.mgrid .mt-logo .ml{flex:1;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:900 clamp(20px,2.4vw,30px) Inter,sans-serif;letter-spacing:-.06em}.mt-logo .ml i{font-style:normal;color:#b8902f}
+.mt-logo .mi{display:flex;border-top:1px solid #e2e2e8}.mt-logo .mi span{flex:1;display:grid;place-items:center;padding:7px 0}.mt-logo .mi span+span{border-left:1px solid #e2e2e8}
+.mt-logo svg{width:18px;height:18px;fill:none;stroke:#b8902f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .gwin-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 14px;font-size:13px;color:var(--mut)}
-.gwin-foot span{font-weight:600;color:var(--txt)}.gwin-foot .btn{padding:8px 14px;font-size:13px}
+.gwin-foot>span{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--txt)}.gwin-foot .btn{padding:8px 14px;font-size:13px}
+@media(max-width:700px){.mgrid{grid-template-columns:repeat(4,1fr);gap:8px;padding:10px}.mt{border-radius:12px}.mt.dk{display:none}.sb-nav,.sb-r{display:none}.url{width:62%;font-size:12px;height:26px}.mt.big>b{font-size:12px;padding:20px 9px 7px}.mt-new{top:5px;left:5px;font-size:8px;padding:2px 5px}.gwin-foot>span{display:none}.gwin-foot{justify-content:flex-end;padding:10px}.gwin-foot>div{flex-wrap:nowrap!important}}
 
 /* statement with words lit by scroll */
 .statement{padding:140px 0}
@@ -306,10 +318,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 .nolog{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}.nolog span{padding:7px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--txt);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.nolog span::before{content:"✓ ";color:var(--o)}
 .credit2{margin-top:44px;text-align:center;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.28)}
 .office2{padding:40px 0 100px}.ogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}@media(max-width:900px){.ogrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.ogrid{grid-template-columns:1fr}}
-#vanshCv{position:absolute;left:max(0px,calc(50% - 740px));top:150px;width:230px;height:280px;z-index:3;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
-.stagewrap{position:relative}
-@media(max-width:1520px){#vanshCv{left:auto;right:max(0px,calc(50% - 600px));top:auto;bottom:-30px;width:170px;height:207px}.gwin-foot{padding-right:150px}}
-@media(max-width:560px){#vanshCv{width:96px;height:117px;bottom:-26px;right:2px}.gwin-foot{padding-right:96px;justify-content:flex-start}}
+#vanshCv{position:absolute;left:-40px;right:-40px;bottom:-34px;width:calc(100% + 80px);height:230px;z-index:3;pointer-events:none;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.stagewrap{position:relative;padding-bottom:40px}
+@media(max-width:700px){#vanshCv{height:130px;bottom:-18px;left:0;right:0;width:100%}.stagewrap{padding-bottom:22px}}
 /* VB Lab section: Apple-style scroll reveal */
 .nav-new{color:#f1d58e!important;position:relative}.nav-new::after{content:"";position:absolute;right:-8px;top:2px;width:6px;height:6px;border-radius:50%;background:#d9b45a;box-shadow:0 0 10px #d9b45a}
 .lab3{position:relative;padding:110px 0 70px;overflow:hidden}
@@ -421,26 +432,22 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="wrap">
     <div class="views" id="views" hidden><span class="dot"></span><b id="viewsN">0</b> views</div>
     <h1 class="h-hero"><span>Play. Fix.</span> <span class="o">Get hired.</span></h1>
-    <p class="sub">35 free games for the job hunt, now with 3D. Plus an AI resume tracker and wallpapers when you need them.</p>
-    <div class="cta">
-      <a href="games.html" class="btn btn-o">Play free games</a>
-      <a href="#check" class="btn btn-g">Check my resume</a>
-    </div>
-    <div class="nolog"><span>No login</span><span>No download</span><span>Free</span></div>
   </div>
   <div class="wrap stagewrap">
-    <canvas id="vanshCv" width="460" height="560" aria-hidden="true"></canvas>
     <div class="gwin" id="stage">
-      <div class="gwin-bar"><i></i><i></i><i></i><span>VarHireBlaze Games</span><em><span class="dot"></span>LIVE</em></div>
-      <div class="gwin-tabs" id="liveTabs">
-        <button data-k="w_rush" class="on">🆕 Local Rush 3D</button><button data-k="w_grwm">🆕 GRWM 3D</button><button data-k="w_office">🆕 Black Office 3D</button><button data-k="w_shop">🆕 Tech Hustle 3D</button><button data-k="wfh">Home Office</button><button data-k="boss">Boss Alert</button><button data-k="jam">Jam Session</button><button data-k="grind">Rise &amp; Grind</button><button data-k="wake">Wake Up Rush</button><button data-k="metro">Metro Rush</button><button data-k="stairs">Career Ladder</button><button data-k="shop">VB24 Store</button><button data-k="apex">Apex Highway</button><button data-k="drift">Drift Circuit</button><button data-k="pulse">Pulse Defender</button><button data-k="rope">Rope Rally</button><button data-k="gradient">Gradient Drop</button><button data-k="horde">Glitch Horde</button><button data-k="flip">Flipside</button><button data-k="racer">Hire Racer</button><button data-k="surfers">Commute Runner</button><button data-k="cricket">Hire Cricket</button><button data-k="snake">Resume Snake</button><button data-k="photon">Photon Dash</button>
+      <div class="gwin-bar">
+        <div class="tl"><i></i><i></i><i></i></div>
+        <div class="sb-nav"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span><span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="sbi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14"/></svg></span></div>
+        <div class="url"><svg viewBox="0 0 24 24" class="lock" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M6 11h12v9H6z"/></svg>varhireblaze.com<svg viewBox="0 0 24 24" class="rl" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5"/></svg></div>
+        <div class="sb-r"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8zM4 4h12v2M4 4v12h2"/></svg></span></div>
       </div>
-      <a class="gwin-screen" id="liveLink" href="world.html#runner" aria-label="Play this game">
-        <canvas id="liveCv" width="800" height="500"></canvas>
-        <span class="gwin-play">▶ Tap to play</span>
-      </a>
-      <div class="gwin-foot"><span id="liveName">Local Rush 3D</span><div style="display:flex;gap:6px;flex-wrap:wrap"><a href="world.html" class="btn btn-o">🆕 3D World</a><a href="games.html" class="btn btn-g">All games</a></div></div>
+      <div class="mgrid">
+        <a class="mt mt-logo" href="games.html" aria-label="All games"><span class="ml">VH<i>B</i></span><span class="mi"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 105 12l4 4M11 4a7 7 0 010 14"/></svg></span></span></a>
+        <a class="mt big" href="world.html#runner"><canvas data-tile="w_rush" width="400" height="250"></canvas><span class="mt-new">NEW</span><b>Local Rush 3D</b></a><a class="mt " href="world.html#office"><canvas data-tile="w_office" width="400" height="250"></canvas><span class="mt-new">NEW</span><b>Black Office 3D</b></a><a class="mt big" href="world.html#grwm"><canvas data-tile="w_grwm" width="400" height="250"></canvas><span class="mt-new">NEW</span><b>GRWM 3D</b></a><a class="mt " href="world.html#shop"><canvas data-tile="w_shop" width="400" height="250"></canvas><span class="mt-new">NEW</span><b>Tech Hustle 3D</b></a><a class="mt " href="games.html#boss"><canvas data-tile="boss" width="400" height="250"></canvas><b>Boss Alert</b></a><a class="mt " href="games.html#wfh"><canvas data-tile="wfh" width="400" height="250"></canvas><b>Home Office</b></a><a class="mt " href="games.html#metro"><canvas data-tile="metro" width="400" height="250"></canvas><b>Metro Rush</b></a><a class="mt big" href="games.html#apex"><canvas data-tile="apex" width="400" height="250"></canvas><b>Apex Highway</b></a><a class="mt " href="games.html#pulse"><canvas data-tile="pulse" width="400" height="250"></canvas><b>Pulse Defender</b></a><a class="mt " href="games.html#drift"><canvas data-tile="drift" width="400" height="250"></canvas><b>Drift Circuit</b></a><a class="mt dk" href="games.html#snake"><canvas data-tile="snake" width="400" height="250"></canvas><b>Resume Snake</b></a><a class="mt dk" href="games.html#stairs"><canvas data-tile="stairs" width="400" height="250"></canvas><b>Career Ladder</b></a><a class="mt dk" href="games.html#rope"><canvas data-tile="rope" width="400" height="250"></canvas><b>Rope Rally</b></a><a class="mt dk" href="games.html#flip"><canvas data-tile="flip" width="400" height="250"></canvas><b>Flipside</b></a>
+      </div>
+      <div class="gwin-foot"><span><span class="dot"></span> 35+ free games · no login</span><div style="display:flex;gap:6px;flex-wrap:wrap"><a href="world.html" class="btn btn-o">🆕 3D World</a><a href="games.html" class="btn btn-g">All games</a></div></div>
     </div>
+    <canvas id="vanshCv" aria-hidden="true"></canvas>
   </div>
 </header>
 
@@ -1224,24 +1231,13 @@ document.getElementById("aiBtn").onclick = async ()=>{
 <script>
 (function(){
   var HG=window.HireGames;if(!HG)return;
-  var cv=document.getElementById("liveCv"),c=cv.getContext("2d"),tabs=document.getElementById("liveTabs"),link=document.getElementById("liveLink"),nm=document.getElementById("liveName");
-  var ORDER=[].map.call(tabs.querySelectorAll("button"),function(b){return b.dataset.k}),NAMES={};
-  [].forEach.call(tabs.querySelectorAll("button"),function(b){NAMES[b.dataset.k]=b.textContent});
-  var inst={};ORDER.forEach(function(k){if(HG.GAMES[k])inst[k]=HG.GAMES[k]()});
-  var WL={w_rush:"world.html#runner",w_grwm:"world.html#grwm",w_office:"world.html#office",w_shop:"world.html#shop"};var cur=ORDER[0],t0=performance.now(),visible=true,auto=true,switchAt=7000;
-  // canvases are sized to their on-screen width so phones don't run out of canvas memory
   function fitCv(el,x){var w=el.clientWidth||400,d=Math.min(window.devicePixelRatio||1,2),pw=Math.min(1200,Math.max(160,Math.round(w*d))),k=pw/HG.W;
     if(el.width!==pw){el.width=pw;el.height=Math.round(HG.H*k)}x.setTransform(k,0,0,k,0,0)}
-  function fit(){fitCv(cv,c)}fit();
-  function show(k){if(k===cur||!inst[k])return;cv.classList.add("swap");setTimeout(function(){cur=k;link.href=WL[k]||("games.html#"+k);nm.textContent=NAMES[k];
-    [].forEach.call(tabs.children,function(b){b.classList.toggle("on",b.dataset.k===k)});cv.classList.remove("swap")},300)}
-  tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;auto=false;show(b.dataset.k)});
-  if("IntersectionObserver" in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(cv);
-  var last=0;
-  function loop(now){requestAnimationFrame(loop);if(!visible||document.hidden)return;
-    var t=(now-t0)/1000;try{inst[cur].preview(c,t)}catch(e){}
-    if(auto&&now-last>switchAt){if(last)show(ORDER[(ORDER.indexOf(cur)+1)%ORDER.length]);last=now}}
-  requestAnimationFrame(loop);
+  // Mac-window tile grid: every visible tile plays a bot preview (~24 fps)
+  var tiles=[].map.call(document.querySelectorAll("canvas[data-tile]"),function(el){var x=el.getContext("2d"),f=HG.GAMES[el.dataset.tile];if(!f)return null;fitCv(el,x);
+    var o={cv:el,c:x,g:f(),vis:false};if("IntersectionObserver" in window)new IntersectionObserver(function(es){o.vis=es[0].isIntersecting}).observe(el);else o.vis=true;return o}).filter(Boolean);
+  var tt0=performance.now(),tl=tt0;
+  (function tlp(now){requestAnimationFrame(tlp);if(document.hidden||now-tl<40)return;tl=now;var t=(now-tt0)/1000;tiles.forEach(function(o){if(o.vis){try{o.g.preview(o.c,t)}catch(e){}}})})(tt0);
   // rail cards: bot-played previews, only while on screen, ~30 fps
   function watch(o){if("IntersectionObserver" in window)new IntersectionObserver(function(es){o.vis=es[0].isIntersecting}).observe(o.cv);else o.vis=true}
   var cards=[].map.call(document.querySelectorAll("canvas[data-live]"),function(el){var x=el.getContext("2d");fitCv(el,x);
@@ -1249,7 +1245,7 @@ document.getElementById("aiBtn").onclick = async ()=>{
   [].forEach.call(document.querySelectorAll("canvas[data-mirror]"),function(el){var src=cards.filter(function(o){return o.cv.dataset.live===el.dataset.mirror})[0];if(!src)return;
     var m={cv:el,c:el.getContext("2d"),vis:false};watch(m);src.mirrors.push(m)});
   function sizeMirrors(){cards.forEach(function(o){o.mirrors.forEach(function(m){if(m.cv.width!==o.cv.width||m.cv.height!==o.cv.height){m.cv.width=o.cv.width;m.cv.height=o.cv.height}})})}sizeMirrors();
-  var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){fit();cards.forEach(function(o){fitCv(o.cv,o.c)});sizeMirrors()},200)});
+  var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){tiles.forEach(function(o){fitCv(o.cv,o.c)});cards.forEach(function(o){fitCv(o.cv,o.c)});sizeMirrors()},200)});
   var t1=performance.now(),acc=0,pl=t1;
   (function lp(now){requestAnimationFrame(lp);if(document.hidden)return;acc+=now-pl;pl=now;if(acc<32)return;acc=0;var t=(now-t1)/1000;cards.forEach(function(o){var mv=o.mirrors.some(function(m){return m.vis});if(o.vis||mv){try{o.g.preview(o.c,t)}catch(e){}o.mirrors.forEach(function(m){if(m.vis){m.c.setTransform(1,0,0,1,0,0);m.c.drawImage(o.cv,0,0)}})}})})(t1);
 })();
@@ -1273,22 +1269,31 @@ document.getElementById("aiBtn").onclick = async ()=>{
 })();
 </script>
 <script>
-/* Var walks onto the first screen, waves and talks */
-(function(){var HG=window.HireGames,cv=document.getElementById("vanshCv");if(!HG||!HG.varBody||!cv)return;var c=cv.getContext("2d"),W=230,H=280;
+/* Var strolls along outside the Mac window, stops to wave and talk */
+(function(){var HG=window.HireGames,cv=document.getElementById("vanshCv");if(!HG||!HG.varBody||!cv)return;var c=cv.getContext("2d"),H=280,W=800;
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function fit(){var d=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth||230,h=cv.clientHeight||280;cv.width=Math.round(w*d);cv.height=Math.round(h*d);c.setTransform(cv.width/W,0,0,cv.height/H,0,0)}fit();window.addEventListener("resize",fit);
-  var LINES=["Hey, I'm Var 👋","Play a round?","New: VB Lab ✨","35 free games!","New: 3D World 🚆"],t0=performance.now(),vis=true;
+  function fit(){var d=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth||800,h=cv.clientHeight||230;W=w*H/h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);c.setTransform(cv.width/W,0,0,cv.height/H,0,0)}fit();window.addEventListener("resize",fit);
+  var LINES=["Hey, I'm Var 👋","Pick a game 👆","35+ free games!","New: 3D World 🚆","Play a round?","New: VB Lab ✨"],li=0,vis=true;
   if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
-  function bubble(txt,a){c.save();c.globalAlpha=a;c.font="700 15px Inter,sans-serif";var w=c.measureText(txt).width+26,x=W/2-w/2+10,y=10;c.fillStyle="#fff";
-    c.beginPath();c.moveTo(x+12,y);c.arcTo(x+w,y,x+w,y+36,12);c.arcTo(x+w,y+36,x,y+36,12);c.arcTo(x,y+36,x,y,12);c.arcTo(x,y,x+w,y,12);c.fill();
-    c.beginPath();c.moveTo(W/2,y+36);c.lineTo(W/2+12,y+36);c.lineTo(W/2+2,y+48);c.fill();c.fillStyle="#0b0b0b";c.textBaseline="middle";c.fillText(txt,x+13,y+19);c.restore()}
-  function frame(now){requestAnimationFrame(frame);if(!vis||document.hidden)return;var T=(now-t0)/1000,L=12,k=T%L,cyc=Math.floor(T/L);c.clearRect(0,0,W,H);
-    var x=W/2+10,pose="run",tt=T,mood="happy";
-    if(reduce){k=5}
-    if(k<1.6){x=-60+(W/2+70)*(k/1.6);tt=T}else if(k<4.6){pose="wave";tt=T}else if(k<10.6){pose="run";tt=0;x=W/2+10+Math.sin(T*1.5)*1.5}else{pose="run";tt=T;x=W/2+10+(k-10.6)/1.4*(W+80)}
-    c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.ellipse(x,H-14,34,7,0,0,7);c.fill();
-    HG.varBody(c,x,H-14+(pose==="run"&&tt===0?Math.sin(T*2)*1.5:0),1.55,pose,tt,mood);
-    if(k>1.7&&k<10.4){var a=Math.min(1,(k-1.7)/0.3,(10.4-k)/0.3);bubble(LINES[cyc%LINES.length],a)}}
+  function bubble(txt,x,a){c.save();c.globalAlpha=a;c.font="700 17px Inter,sans-serif";var w=c.measureText(txt).width+28,bx=Math.max(6,Math.min(W-w-6,x-w/2)),y=8;c.fillStyle="#fff";
+    c.beginPath();c.moveTo(bx+12,y);c.arcTo(bx+w,y,bx+w,y+38,12);c.arcTo(bx+w,y+38,bx,y+38,12);c.arcTo(bx,y+38,bx,y,12);c.arcTo(bx,y,bx+w,y,12);c.fill();
+    c.beginPath();c.moveTo(x-7,y+37);c.lineTo(x+7,y+37);c.lineTo(x,y+50);c.fill();c.fillStyle="#0b0b0b";c.textBaseline="middle";c.fillText(txt,bx+14,y+20);c.restore()}
+  var S={dir:1,x:-80,mode:"walk",timer:0,step:0,stops:null,pose:"wave",say:""};
+  function plan(){S.stops=S.dir>0?[W*0.24,W*0.7]:[W*0.76,W*0.3]}plan();
+  function draw(T,aBub){c.clearRect(0,0,W,H);var GY=H-12,s=1.5;
+    c.fillStyle="rgba(0,0,0,.4)";c.beginPath();c.ellipse(S.x,GY,32,7,0,0,7);c.fill();
+    c.save();c.translate(S.x,0);if(S.dir<0&&S.mode==="walk")c.scale(-1,1);
+    HG.varBody(c,0,GY,s,S.mode==="walk"?"run":S.pose,S.mode==="walk"?S.step:T,"happy");c.restore();
+    if(aBub>0)bubble(S.say,S.x,aBub)}
+  if(reduce){S.x=W*0.82;S.mode="talk";S.say=LINES[0];draw(1,1);return}
+  var last=performance.now(),T=0;
+  function frame(now){requestAnimationFrame(frame);var dt=Math.min(0.05,(now-last)/1000);last=now;if(!vis||document.hidden)return;T+=dt;var aB=0;
+    if(S.mode==="walk"){S.x+=S.dir*150*dt;S.step+=dt*0.75;
+      if(S.stops.length&&(S.dir>0?S.x>=S.stops[0]:S.x<=S.stops[0])){S.stops.shift();S.mode="talk";S.timer=2.8;S.pose=li%2?"stand":"wave";S.say=LINES[li++%LINES.length]}
+      else if(S.dir>0?S.x>W+90:S.x<-90){S.mode="off";S.timer=1.2}}
+    else if(S.mode==="talk"){S.timer-=dt;aB=Math.min(1,(2.8-S.timer)/0.25,S.timer/0.25);if(S.timer<=0)S.mode="walk"}
+    else{S.timer-=dt;if(S.timer<=0){S.dir*=-1;S.x=S.dir>0?-80:W+80;plan();S.mode="walk"}}
+    draw(T,Math.max(0,aB))}
   requestAnimationFrame(frame)})();
 </script>
 <script>

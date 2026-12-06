@@ -65,7 +65,8 @@ section.txt h2{font:700 26px "Space Grotesk",sans-serif;color:var(--txt);margin:
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;padding:24px 18px;line-height:1.8}
 footer a{color:var(--txt)}
 /* ---------- play view ---------- */
-#play{position:fixed;inset:0;z-index:50;background:#000;display:none}
+#play{position:fixed;inset:0;z-index:50;background:#000;display:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#play,#play *{touch-action:manipulation}#play #cv{touch-action:none}
 #play.on{display:block}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 12px;pointer-events:none}

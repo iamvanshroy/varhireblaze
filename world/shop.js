@@ -75,8 +75,10 @@ export function start(stage, ui) {
   }
   function slotX(i) { return i === 0 ? 0 : -1.4 - i * 1.15; }
 
+  let lastSell = 0;
   function sell(k) {
-    const c = cust.find(c => c.state === "wait" && c === cust[0]); if (!c || !open) return;
+    const now = performance.now(); if (now - lastSell < 250) return; lastSell = now;
+    const c = cust.filter(c => c.state !== "out")[0]; if (!c || c.state !== "wait" || !open) return;
     if (S.stock[k] <= 0) { beep(160, 0.15, "sawtooth"); ui.toast(`Out of ${PRODUCTS[k].n}! Restock it`); return; }
     if (k !== c.want) { c.patience -= 3; beep(200, 0.12, "sawtooth"); ui.toast(`They wanted ${PRODUCTS[c.want].i} not ${PRODUCTS[k].i}`); return; }
     S.stock[k]--; const tip = c.patience / c.max > 0.6 ? Math.round(PRODUCTS[k].p * 0.15) : 0; const earned = PRODUCTS[k].p + tip;

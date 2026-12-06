@@ -1,14 +1,14 @@
 /* VB Pixel Studio — pixel art editor with mirror, fill, eyedropper, undo, gallery and PNG export */
 VBLab.reg("pixel",{mount:function(root,L){
-  var N=32,CELL=16,PAL=["#000000","#ffffff","#ff6a00","#ff9a3c","#ffd23f","#ff3d5e","#a66bff","#3de8ff","#2bd46b","#9dff3d","#5b3a24","#f3dcc4","#8e8e99","#3a3a46","#1b1b22","transparent"];
-  var grid,undo=[],color="#ff6a00",tool="pen",mirror=false,grid_on=true,down=false;
+  var N=32,CELL=16,PAL=["#000000","#ffffff","#d9b45a","#f1d58e","#ffd23f","#ff3d5e","#a66bff","#3de8ff","#2bd46b","#9dff3d","#5b3a24","#f3dcc4","#8e8e99","#3a3a46","#1b1b22","transparent"];
+  var grid,undo=[],color="#d9b45a",tool="pen",mirror=false,grid_on=true,down=false;
   function blank(){var g=[];for(var i=0;i<N*N;i++)g.push("transparent");return g}
   grid=L.ls("vb_pixel_draft",null)||blank();
   root.innerHTML='<div class="lab-pad"><div style="display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px" class="px-wrap">'+
     '<div><canvas class="lab-cv" id="pxcv" style="width:100%;max-width:560px;aspect-ratio:1;image-rendering:pixelated;cursor:crosshair"></canvas></div>'+
     '<div><div class="lab-h">Pixel Studio</div><p class="lab-mut" style="margin-bottom:14px">32 × 32 canvas. Your drawing autosaves on this device.</p>'+
     '<div id="pxpal" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:12px"></div>'+
-    '<div class="lab-row" style="margin-bottom:10px"><label class="lab-mut">Custom <input type="color" id="pxcustom" value="#ff6a00" style="vertical-align:middle;width:40px;height:28px;border:0;background:none"></label></div>'+
+    '<div class="lab-row" style="margin-bottom:10px"><label class="lab-mut">Custom <input type="color" id="pxcustom" value="#d9b45a" style="vertical-align:middle;width:40px;height:28px;border:0;background:none"></label></div>'+
     '<div class="lab-row" id="pxtools" style="margin-bottom:10px"><button class="lab-btn on" data-t="pen">✏️ Pen</button><button class="lab-btn" data-t="erase">🧽 Erase</button><button class="lab-btn" data-t="fill">🪣 Fill</button><button class="lab-btn" data-t="pick">💧 Pick</button></div>'+
     '<div class="lab-row" style="margin-bottom:10px"><button class="lab-btn" id="pxmirror">🪞 Mirror: off</button><button class="lab-btn" id="pxgrid">▦ Grid: on</button></div>'+
     '<div class="lab-row" style="margin-bottom:16px"><button class="lab-btn" id="pxundo">↶ Undo</button><button class="lab-btn" id="pxclear">🗑 Clear</button></div>'+
@@ -24,7 +24,7 @@ VBLab.reg("pixel",{mount:function(root,L){
   root.querySelector("#pxtools").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b)setTool(b.dataset.t)});
   function draw(){c.clearRect(0,0,S,S);for(var y=0;y<N;y++)for(var x=0;x<N;x++){var v=grid[y*N+x];if(v==="transparent"){c.fillStyle=(x+y)%2?"#1a1a20":"#141419"}else c.fillStyle=v;c.fillRect(x*CELL,y*CELL,CELL,CELL)}
     if(grid_on){c.strokeStyle="rgba(255,255,255,.05)";c.lineWidth=1;for(var i=0;i<=N;i++){c.beginPath();c.moveTo(i*CELL,0);c.lineTo(i*CELL,S);c.stroke();c.beginPath();c.moveTo(0,i*CELL);c.lineTo(S,i*CELL);c.stroke()}}
-    if(mirror){c.strokeStyle="rgba(255,106,0,.6)";c.setLineDash([6,6]);c.beginPath();c.moveTo(S/2,0);c.lineTo(S/2,S);c.stroke();c.setLineDash([])}
+    if(mirror){c.strokeStyle="rgba(217,180,90,.6)";c.setLineDash([6,6]);c.beginPath();c.moveTo(S/2,0);c.lineTo(S/2,S);c.stroke();c.setLineDash([])}
     L.ss("vb_pixel_draft",grid)}
   function snap(){undo.push(grid.slice());if(undo.length>60)undo.shift()}
   function set(x,y,v){if(x<0||y<0||x>=N||y>=N)return;grid[y*N+x]=v;if(mirror)grid[y*N+(N-1-x)]=v}

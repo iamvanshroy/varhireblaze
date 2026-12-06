@@ -2,7 +2,7 @@
 (function(){"use strict";
 /* ---------- VB Lab core ---------- */
 var LAB=[
- {cat:"create",k:"pixel",n:"VB Pixel Studio",d:"Draw pixel art with mirror mode, fill and a VB palette. Save it to your gallery or download a PNG.",ic:"🎨",bg:"linear-gradient(135deg,#ff6a00,#7a1f00)"},
+ {cat:"create",k:"pixel",n:"VB Pixel Studio",d:"Draw pixel art with mirror mode, fill and a VB palette. Save it to your gallery or download a PNG.",ic:"🎨",bg:"linear-gradient(135deg,#d9b45a,#7a1f00)"},
  {cat:"create",k:"sound",n:"VB Sound Machine",d:"Make beats on a 16-step sequencer with synth drums, bass and leads. Share your beat as a link.",ic:"🎛️",bg:"linear-gradient(135deg,#a66bff,#24124d)"},
  {cat:"create",k:"studio",n:"VB Game Studio",d:"Build your own platformer level, play it, then send it to a friend as a link.",ic:"🕹️",bg:"linear-gradient(135deg,#3de8ff,#0b3b4d)"},
  {cat:"play",k:"pets",n:"VB Pet Universe",d:"Hatch, name, feed and play with your own pet. It grows up and evolves the more you care for it.",ic:"🥚",bg:"linear-gradient(135deg,#9dff3d,#1e4d0b)"},
@@ -12,7 +12,7 @@ var LAB=[
  {cat:"explore",k:"physics",n:"VB Physics Playground",d:"Throw balls, draw ramps, flip gravity and set off explosions in a sandbox built on a custom physics engine.",ic:"🧲",bg:"linear-gradient(135deg,#ffd23f,#4d3b0b)"},
  {cat:"explore",k:"glitch",n:"VB Reality Glitch",d:"Six interactive optical illusions that trick your eyes, then show you how they work.",ic:"🌀",bg:"linear-gradient(135deg,#ffffff,#3a3a46)"},
  {cat:"explore",k:"museum",n:"Dead Internet Museum",d:"Walk through five rooms of old-school web design: under-construction pages, glossy buttons and skip-intro splash screens.",ic:"🏛️",bg:"linear-gradient(135deg,#00a0a0,#0b2b2b)"},
- {cat:"explore",k:"sixty",n:"60-Second Universe",d:"A different tiny interactive world every minute. Everyone sees the same one at the same time.",ic:"⏱️",bg:"linear-gradient(135deg,#ff6a00,#a66bff)"},
+ {cat:"explore",k:"sixty",n:"60-Second Universe",d:"A different tiny interactive world every minute. Everyone sees the same one at the same time.",ic:"⏱️",bg:"linear-gradient(135deg,#d9b45a,#a66bff)"},
  {cat:"explore",k:"secret",n:"VB Secret Internet",d:"Hidden pages and unlockable secrets around the site. How many can you find?",ic:"🗝️",bg:"linear-gradient(135deg,#2a2a33,#000)"},
  {cat:"compete",k:"records",n:"VB World Records",d:"The #1 score in every game on VarHireBlaze. Beat one and your name goes up here.",ic:"🏆",bg:"linear-gradient(135deg,#ffd23f,#7a4d00)"},
  {cat:"compete",k:"cards",n:"VB Trading Cards",d:"Open packs, collect 36 cards across four rarities and chase the holographic legendaries.",ic:"🃏",bg:"linear-gradient(135deg,#ff3d5e,#a66bff)"},
@@ -34,7 +34,7 @@ VBLab.secret=function(id,name){if(window.VBSecrets)return VBSecrets.found(id,nam
 /* daily global board (survival, brain) */
 VBLab.esc=function(x){return String(x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 VBLab.board=function(el,game,score,unit){var day=VBLab.today(),nick=ls("vhb_nick","");
-  function list(top){if(!top.length)return '<p class="lab-mut">No scores yet today. Be the first!</p>';return '<ol style="list-style:none;display:grid;gap:4px">'+top.map(function(r,i){var me=r.name===ls("vhb_nick","");return '<li style="display:flex;justify-content:space-between;padding:6px 10px;border-radius:10px;background:'+(me?"rgba(255,106,0,.18)":"#15151b")+'"><span>'+(i<3?["🥇","🥈","🥉"][i]:(i+1)+".")+' '+VBLab.esc(r.name)+'</span><b>'+unit(r.score)+'</b></li>'}).join("")+'</ol>'}
+  function list(top){if(!top.length)return '<p class="lab-mut">No scores yet today. Be the first!</p>';return '<ol style="list-style:none;display:grid;gap:4px">'+top.map(function(r,i){var me=r.name===ls("vhb_nick","");return '<li style="display:flex;justify-content:space-between;padding:6px 10px;border-radius:10px;background:'+(me?"rgba(217,180,90,.18)":"#15151b")+'"><span>'+(i<3?["🥇","🥈","🥉"][i]:(i+1)+".")+' '+VBLab.esc(r.name)+'</span><b>'+unit(r.score)+'</b></li>'}).join("")+'</ol>'}
   el.innerHTML=(score>0?'<form class="lab-row" style="margin-bottom:10px"><input class="lab-in" maxlength="14" placeholder="Nickname" value="'+VBLab.esc(nick)+'" style="flex:1;min-width:120px"><button class="lab-btn pri">Post '+unit(score)+' 🌍</button></form><p class="lab-mut" data-m style="min-height:20px"></p>':'')+'<div data-b><p class="lab-mut">Loading today\'s top 10…</p></div>';
   var b=el.querySelector("[data-b]"),m=el.querySelector("[data-m]"),f=el.querySelector("form");
   function err(j){return j&&j.error||"Leaderboard unavailable right now."}

@@ -10,7 +10,7 @@ var IC={
 var NAME={wa:"WhatsApp",x:"X (Twitter)",ig:"Instagram",sms:"SMS"};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function abs(u){try{return new URL(u||location.href,location.href).href}catch(e){return location.href}}
-function toast(msg){var el=document.getElementById("vbShareToast");if(!el){el=document.createElement("div");el.id="vbShareToast";el.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#15151d;border:1px solid rgba(255,106,0,.55);color:#f4f4f6;padding:10px 18px;border-radius:999px;font:500 14px Inter,sans-serif;z-index:200;opacity:0;transition:.3s;pointer-events:none;max-width:92vw;text-align:center";document.body.appendChild(el)}
+function toast(msg){var el=document.getElementById("vbShareToast");if(!el){el=document.createElement("div");el.id="vbShareToast";el.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#15151d;border:1px solid rgba(217,180,90,.55);color:#f4f4f6;padding:10px 18px;border-radius:999px;font:500 14px Inter,sans-serif;z-index:200;opacity:0;transition:.3s;pointer-events:none;max-width:92vw;text-align:center";document.body.appendChild(el)}
   el.textContent=msg;el.style.opacity="1";clearTimeout(el._t);el._t=setTimeout(function(){el.style.opacity="0"},2600)}
 function share(kind,o){o=o||{};var url=abs(o.url),text=(o.text||"Play free on VarHireBlaze")+" "+url,t=encodeURIComponent(text);
   if(kind==="ig"){if(navigator.share){navigator.share({title:o.title||"VarHireBlaze",text:o.text||"",url:url}).catch(function(){})}

@@ -49,7 +49,7 @@ function onGameOver(key,r,isNew){var got=[],neon=SERIESK.indexOf(key)>=0;
   ACH.forEach(function(a){if(a.game===key&&(r.score|0)>=a.need)unlock(a.id,got)});
   try{window.gtag&&gtag("event","game_over",{game:key,score:r.score|0})}catch(e){}
   /* VB Lab hooks: a trading-card pack every 3 runs, and VB Game Master challenges */
-  if(runs%3===0){ss("vb_packs",ls("vb_packs",0)+1);setTimeout(function(){toast("🃏 New VB card pack! Open it in <a href='/lab.html#cards' style='color:#ff9a3c'>VB Lab</a>")},1600)}
+  if(runs%3===0){ss("vb_packs",ls("vb_packs",0)+1);setTimeout(function(){toast("🃏 New VB card pack! Open it in <a href='/lab.html#cards' style='color:#f1d58e'>VB Lab</a>")},1600)}
   var gm=ls("vb_gm_active",null);
   if(gm&&gm.game===key&&(r.score|0)>=gm.target){W.add(gm.reward);earned+=gm.reward;var done=ls("vb_gm_done",0)+1;ss("vb_gm_done",done);ss("vb_gm_active",null);setTimeout(function(){toast("🎲 Game Master challenge beaten: "+esc(gm.title)+" · +"+gm.reward+" 🪙")},900)}
   return{earned:earned,ach:got}}

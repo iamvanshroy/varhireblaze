@@ -43,7 +43,7 @@ function facadeTex(base) {
     c.fillStyle = base; c.fillRect(0, 0, w, h);
     for (let y = 12; y < h - 10; y += 26) for (let x = 10; x < w - 10; x += 28) {
       c.fillStyle = Math.random() < 0.35 ? "#ffd98a" : "rgba(20,20,30,.55)"; c.fillRect(x, y, 16, 14);
-      if (Math.random() < 0.3) { c.fillStyle = ["#c62828", "#2bd46b", "#1f3b73", "#ff6a00"][Math.random() * 4 | 0]; c.fillRect(x - 2, y + 15, 20, 3); }
+      if (Math.random() < 0.3) { c.fillStyle = ["#c62828", "#2bd46b", "#1f3b73", "#d9b45a"][Math.random() * 4 | 0]; c.fillRect(x - 2, y + 15, 20, 3); }
     }
   });
 }
@@ -87,10 +87,10 @@ export function start(stage, ui) {
   // Airbag Board: a glowing safety board that absorbs one crash
   const boardG = new THREE.Group();
   const deck = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.08, 1.7), new THREE.MeshStandardMaterial({ color: "#111114", metalness: 0.6, roughness: 0.3 })); boardG.add(deck);
-  const rim = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.05, 1.76), new THREE.MeshBasicMaterial({ color: "#ff6a00" })); rim.position.y = -0.04; boardG.add(rim);
-  const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.02, 20), new THREE.MeshBasicMaterial({ color: "#ff9a3c", transparent: true, opacity: 0.35 })); pad.position.y = -0.12; boardG.add(pad);
-  const bubble = new THREE.Mesh(new THREE.SphereGeometry(1.25, 18, 12), new THREE.MeshBasicMaterial({ color: "#ff8a2c", transparent: true, opacity: 0.12, depthWrite: false })); bubble.position.y = 1.1; boardG.add(bubble);
-  const boardLight = new THREE.PointLight("#ff7a1a", 0, 5); boardLight.position.y = 0.2; boardG.add(boardLight);
+  const rim = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.05, 1.76), new THREE.MeshBasicMaterial({ color: "#d9b45a" })); rim.position.y = -0.04; boardG.add(rim);
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.02, 20), new THREE.MeshBasicMaterial({ color: "#f1d58e", transparent: true, opacity: 0.35 })); pad.position.y = -0.12; boardG.add(pad);
+  const bubble = new THREE.Mesh(new THREE.SphereGeometry(1.25, 18, 12), new THREE.MeshBasicMaterial({ color: "#e6c370", transparent: true, opacity: 0.12, depthWrite: false })); bubble.position.y = 1.1; boardG.add(bubble);
+  const boardLight = new THREE.PointLight("#dcb862", 0, 5); boardLight.position.y = 0.2; boardG.add(boardLight);
   boardG.visible = false; scene.add(boardG);
   const BOARD_TIME = 12;
   function useBoard() {
@@ -134,7 +134,7 @@ export function start(stage, ui) {
     g.add(at(box(0.1, 0.8, 0.1, "#ddd"), -0.85, 0.4, 0)); g.add(at(box(0.1, 0.8, 0.1, "#ddd"), 0.85, 0.4, 0));
     return g;
   }
-  const SIGNS = { mumbai: [["CHAI ☕ ₹10", "#ffd23f", "#7a1f2b"], ["VADA PAV", "#ff6a00", "#fff"], ["NEXT: DADAR", "#1f3b73", "#fff"]], nyc: [["STAND CLEAR", "#111", "#ffd23f"], ["UPTOWN ▶", "#3c6e47", "#fff"], ["HIRING NOW", "#ff6a00", "#111"]] };
+  const SIGNS = { mumbai: [["CHAI ☕ ₹10", "#ffd23f", "#7a1f2b"], ["VADA PAV", "#d9b45a", "#fff"], ["NEXT: DADAR", "#1f3b73", "#fff"]], nyc: [["STAND CLEAR", "#111", "#ffd23f"], ["UPTOWN ▶", "#3c6e47", "#fff"], ["HIRING NOW", "#d9b45a", "#111"]] };
   function makeSign() {
     const g = new THREE.Group(), s = SIGNS[theme][Math.random() * 3 | 0];
     const b = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.9, 0.15), [mat("#222"), mat("#222"), mat("#222"), mat("#222"), new THREE.MeshStandardMaterial({ map: signTex(...s), emissive: "#ffffff", emissiveIntensity: 0.15, emissiveMap: null }), mat("#222")]);

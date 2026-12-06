@@ -22,7 +22,7 @@ export const OPTIONS = {
   shoes: [["sneaker", "Sneakers"], ["formal", "Formal"], ["hightop", "High-tops"]],
   acc: [["shades", "Shades"], ["cap", "Cap"], ["headphones", "Headphones"], ["watch", "Watch"], ["chain", "Chain"], ["bag", "Backpack"]],
 };
-export const COLORS = ["#111114", "#f4f4f6", "#ff6a00", "#1f3b73", "#2bd46b", "#c62828", "#7b4bd6", "#d9b48f", "#4a4a55", "#ffd23f"];
+export const COLORS = ["#111114", "#f4f4f6", "#d9b45a", "#1f3b73", "#2bd46b", "#c62828", "#7b4bd6", "#d9b48f", "#4a4a55", "#ffd23f"];
 export const DEFAULT_OUTFIT = { hair: "swept", top: "hoodie", topC: "#111114", bottom: "jeans", bottomC: "#1f3b73", shoes: "sneaker", shoesC: "#f4f4f6", acc: ["shades", "watch"] };
 export function getOutfit() { return Object.assign({}, DEFAULT_OUTFIT, ls("vhb3d_outfit", {})); }
 export function saveOutfit(o) { ss("vhb3d_outfit", o); }
@@ -61,8 +61,8 @@ export function buildVansh(outfit = getOutfit()) {
     if (o.bottom === "jeans" || o.bottom === "chinos") thigh.add(at(box(0.205, 0.02, 0.225, shade(bot, 0.75)), 0, 0.12, 0));
     let shoe;
     if (o.shoes === "formal") shoe = at(box(0.2, 0.1, 0.34, shade(sh, 0.6), { roughness: 0.3 }), 0, -0.47, 0.05);
-    else if (o.shoes === "hightop") { shoe = at(box(0.22, 0.17, 0.34, sh), 0, -0.44, 0.05); shoe.add(at(box(0.23, 0.04, 0.35, "#ff6a00"), 0, -0.06, 0)); }
-    else { shoe = at(box(0.22, 0.12, 0.36, sh), 0, -0.46, 0.06); shoe.add(at(box(0.23, 0.035, 0.37, "#e9e9ee"), 0, -0.05, 0)); shoe.add(at(box(0.05, 0.05, 0.12, "#ff6a00"), 0.11 * side, 0.01, -0.02)); }
+    else if (o.shoes === "hightop") { shoe = at(box(0.22, 0.17, 0.34, sh), 0, -0.44, 0.05); shoe.add(at(box(0.23, 0.04, 0.35, "#d9b45a"), 0, -0.06, 0)); }
+    else { shoe = at(box(0.22, 0.12, 0.36, sh), 0, -0.46, 0.06); shoe.add(at(box(0.23, 0.035, 0.37, "#e9e9ee"), 0, -0.05, 0)); shoe.add(at(box(0.05, 0.05, 0.12, "#d9b45a"), 0.11 * side, 0.01, -0.02)); }
     knee.add(shoe);
     body.add(g); return { hip: g, knee };
   }
@@ -77,7 +77,7 @@ export function buildVansh(outfit = getOutfit()) {
   if (o.top === "hoodie") {
     chest.add(at(box(0.3, 0.16, 0.02, shade(top, 1.25)), 0, -0.12, 0.15)); // pocket
     chest.add(at(box(0.44, 0.14, 0.2, shade(top, 0.85)), 0, 0.36, -0.12)); // hood
-    chest.add(at(box(0.02, 0.18, 0.02, "#ff6a00"), -0.06, 0.12, 0.15)); chest.add(at(box(0.02, 0.18, 0.02, "#ff6a00"), 0.06, 0.12, 0.15));
+    chest.add(at(box(0.02, 0.18, 0.02, "#d9b45a"), -0.06, 0.12, 0.15)); chest.add(at(box(0.02, 0.18, 0.02, "#d9b45a"), 0.06, 0.12, 0.15));
   } else if (o.top === "shirt") {
     chest.add(at(box(0.04, 0.58, 0.01, shade(top, 0.85)), 0, 0, 0.145));
     chest.add(at(box(0.16, 0.06, 0.04, shade(top, 1.1)), -0.06, 0.29, 0.13)); chest.add(at(box(0.16, 0.06, 0.04, shade(top, 1.1)), 0.06, 0.29, 0.13));
@@ -87,14 +87,14 @@ export function buildVansh(outfit = getOutfit()) {
     chest.add(at(box(0.08, 0.42, 0.03, shade(top, 0.8)), -0.1, 0.06, 0.145)); chest.add(at(box(0.08, 0.42, 0.03, shade(top, 0.8)), 0.1, 0.06, 0.145));
     chest.add(at(box(0.04, 0.04, 0.02, "#ffd23f"), 0, -0.18, 0.155));
   } else if (o.top === "jersey") {
-    chest.add(at(box(0.51, 0.08, 0.29, "#ff6a00"), 0, 0.12, 0));
+    chest.add(at(box(0.51, 0.08, 0.29, "#d9b45a"), 0, 0.12, 0));
     const n = at(box(0.14, 0.18, 0.01, "#ffffff"), 0, -0.08, -0.145); chest.add(n);
   } else {
-    chest.add(at(box(0.16, 0.16, 0.01, "#ff6a00"), 0.1, 0.12, 0.145)); // tee logo patch
+    chest.add(at(box(0.16, 0.16, 0.01, "#d9b45a"), 0.1, 0.12, 0.145)); // tee logo patch
   }
   const neck = at(box(0.12, 0.1, 0.12, SKIN), 0, 0.8, 0); torso.add(neck);
   if (o.acc.includes("chain")) torso.add(at(new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.012, 6, 16), mat("#ffd23f", { metalness: 0.8, roughness: 0.25 })), 0, 0.68, 0.13));
-  if (o.acc.includes("bag")) { const b = at(box(0.36, 0.44, 0.16, "#ff6a00"), 0, 0.46, -0.22); b.add(at(box(0.3, 0.14, 0.04, shade("#ff6a00", 0.7)), 0, -0.08, -0.09)); torso.add(b); }
+  if (o.acc.includes("bag")) { const b = at(box(0.36, 0.44, 0.16, "#d9b45a"), 0, 0.46, -0.22); b.add(at(box(0.3, 0.14, 0.04, shade("#d9b45a", 0.7)), 0, -0.08, -0.09)); torso.add(b); }
 
   // arms (pivot at shoulders)
   function arm(side) {
@@ -141,12 +141,12 @@ export function buildVansh(outfit = getOutfit()) {
     else if (o.hair === "curly") { for (let i = 0; i < 14; i++) { const a = i * 2.4, r = 0.1 + (i % 3) * 0.05; const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.09, 0), hm); s.position.set(Math.cos(a) * r, 0.2 + (i % 2) * 0.05, Math.sin(a) * r - 0.02); hairG.add(s); } hb(0.04, 0.14, 0.34, -0.2, 0.06, -0.02); hb(0.04, 0.14, 0.34, 0.2, 0.06, -0.02); }
     else if (o.hair === "bun") { hb(0.42, 0.1, 0.42, 0, 0.17, -0.02); const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.09, 1), hm); s.position.set(0, 0.28, -0.12); hairG.add(s); hb(0.4, 0.2, 0.06, 0, 0.06, -0.21); }
   } else {
-    const cm = mat("#ff6a00"); const c = new THREE.Mesh(new THREE.SphereGeometry(0.225, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), cm); c.position.y = 0.1; c.castShadow = true; hairG.add(c);
+    const cm = mat("#d9b45a"); const c = new THREE.Mesh(new THREE.SphereGeometry(0.225, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), cm); c.position.y = 0.1; c.castShadow = true; hairG.add(c);
     const brim = at(box(0.26, 0.025, 0.18, "#111114"), 0, 0.1, 0.25); hairG.add(brim); hb(0.04, 0.12, 0.3, -0.2, 0.02, -0.04); hb(0.04, 0.12, 0.3, 0.2, 0.02, -0.04);
   }
   if (o.acc.includes("headphones")) {
     const hp = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.025, 6, 16, Math.PI), mat("#111114")); hp.position.y = 0.12; hp.rotation.z = 0; head.add(hp);
-    head.add(at(box(0.07, 0.14, 0.12, "#ff6a00"), -0.235, 0.1, 0)); head.add(at(box(0.07, 0.14, 0.12, "#ff6a00"), 0.235, 0.1, 0));
+    head.add(at(box(0.07, 0.14, 0.12, "#d9b45a"), -0.235, 0.1, 0)); head.add(at(box(0.07, 0.14, 0.12, "#d9b45a"), 0.235, 0.1, 0));
   }
 
   root.userData = { P, mode: "idle", t: 0 };
@@ -182,7 +182,7 @@ function animate(root, dt, mode, speed) {
 /* ---------- a simple non-player person (customers, commuters) ---------- */
 export function buildPerson(seed = 1) {
   const r = n => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 * n; };
-  const skins = ["#9a6a48", "#c18a62", "#6e4a33", "#e0b48f", "#8a5a3a", "#f1dbc6"], tops = ["#c62828", "#1f3b73", "#2bd46b", "#7b4bd6", "#ffd23f", "#f4f4f6", "#ff6a00", "#4a4a55"];
+  const skins = ["#9a6a48", "#c18a62", "#6e4a33", "#e0b48f", "#8a5a3a", "#f1dbc6"], tops = ["#c62828", "#1f3b73", "#2bd46b", "#7b4bd6", "#ffd23f", "#f4f4f6", "#d9b45a", "#4a4a55"];
   const o = { hair: ["swept", "spiky", "buzz", "curly", "bun"][Math.floor(r(5))], top: ["tee", "shirt", "hoodie", "tee"][Math.floor(r(4))], topC: tops[Math.floor(r(tops.length))],
     bottom: ["jeans", "chinos", "joggers"][Math.floor(r(3))], bottomC: ["#1f3b73", "#4a4a55", "#d9b48f", "#111114"][Math.floor(r(4))], shoes: "sneaker", shoesC: ["#f4f4f6", "#111114"][Math.floor(r(2))], acc: r(1) < 0.3 ? ["bag"] : [] };
   const g = buildVansh(o);

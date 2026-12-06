@@ -1,4 +1,4 @@
-:root{--o:#ff6a00;--o2:#ff9a3c;--card:#111116;--line:#22222b;--mut:#8e8e99;--txt:#f5f5f7}
+:root{--o:#d9b45a;--o2:#f1d58e;--card:#111116;--line:#22222b;--mut:#8e8e99;--txt:#f5f5f7}
 .stage *,.stage *::before,.stage *::after{box-sizing:border-box}
 .stage{font:16px/1.55 Inter,system-ui,sans-serif;color:var(--txt)}.stage h2{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.03em}
 .stage .btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:600 14px Inter,sans-serif;padding:10px 18px;border-radius:999px;background:transparent;color:var(--txt);border:1px solid #33333d}
@@ -27,5 +27,5 @@ canvas.lab-cv{display:block;max-width:100%;border-radius:16px;background:#0b0b10
 .coinpill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.35);color:#ffd23f;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
 
 .coinpill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.35);color:#ffd23f;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
-.vb-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;z-index:300;background:#15151d;border:1px solid rgba(255,106,0,.5);padding:10px 18px;border-radius:999px;font-size:14px;transition:.35s;pointer-events:none;max-width:92vw;text-align:center}
+.vb-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;z-index:300;background:#15151d;border:1px solid rgba(217,180,90,.5);padding:10px 18px;border-radius:999px;font-size:14px;transition:.35s;pointer-events:none;max-width:92vw;text-align:center}
 .vb-toast.on{opacity:1;transform:translate(-50%,0)}

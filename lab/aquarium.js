@@ -1,15 +1,15 @@
 /* VB Aquarium — buy fish with VB coins, decorate, feed. Saved locally. */
 VBLab.reg("aquarium",{mount:function(root,L){
   var VW=800,VH=460,KEY="vb_tank",raf=0;
-  var FISH=[{id:"ember",n:"Ember Guppy",p:0,c1:"#ff6a00",c2:"#ffd23f",s:.8},{id:"azure",n:"Azure Tetra",p:40,c1:"#3de8ff",c2:"#3da2ff",s:.7},{id:"mint",n:"Mint Darter",p:60,c1:"#2bd46b",c2:"#9dff3d",s:.75},
-    {id:"plum",n:"Plum Angel",p:120,c1:"#a66bff",c2:"#ff9ad5",s:1.1,tall:1},{id:"sun",n:"Sunburst Puffer",p:180,c1:"#ffd23f",c2:"#ff9a3c",s:1,round:1},{id:"ghost",n:"Ghost Ray",p:300,c1:"#e8e8f0",c2:"#8e8e99",s:1.4,ray:1},{id:"lava",n:"Lava Koi",p:500,c1:"#ff3d5e",c2:"#fff",s:1.3,koi:1}];
+  var FISH=[{id:"ember",n:"Ember Guppy",p:0,c1:"#d9b45a",c2:"#ffd23f",s:.8},{id:"azure",n:"Azure Tetra",p:40,c1:"#3de8ff",c2:"#3da2ff",s:.7},{id:"mint",n:"Mint Darter",p:60,c1:"#2bd46b",c2:"#9dff3d",s:.75},
+    {id:"plum",n:"Plum Angel",p:120,c1:"#a66bff",c2:"#ff9ad5",s:1.1,tall:1},{id:"sun",n:"Sunburst Puffer",p:180,c1:"#ffd23f",c2:"#f1d58e",s:1,round:1},{id:"ghost",n:"Ghost Ray",p:300,c1:"#e8e8f0",c2:"#8e8e99",s:1.4,ray:1},{id:"lava",n:"Lava Koi",p:500,c1:"#ff3d5e",c2:"#fff",s:1.3,koi:1}];
   var DECOR=[{id:"weed",n:"Seaweed",p:20},{id:"rock",n:"Rock arch",p:35},{id:"chest",n:"Treasure chest",p:80},{id:"coral",n:"Coral",p:50},{id:"castle",n:"VB castle",p:150}];
   var tank=L.ls(KEY,null)||{fish:[{t:"ember",name:"Blaze"}],decor:["weed"],fed:0,last:Date.now()};
   var fs=[],food=[],bubbles=[],fx=FISH.reduce(function(o,f){o[f.id]=f;return o},{});
   function spawn(f){var d=fx[f.t];return{d:d,name:f.name,x:100+Math.random()*600,y:80+Math.random()*250,vx:(Math.random()<.5?-1:1)*(30+Math.random()*30),vy:0,ph:Math.random()*9,tx:0,ty:0,hungry:0}}
   tank.fish.forEach(function(f){fs.push(spawn(f))});
   function save(){L.ss(KEY,tank)}
-  root.innerHTML='<div class="lab-pad"><div class="lab-row" style="justify-content:space-between;margin-bottom:14px"><div><div class="lab-h">Aquarium</div><p class="lab-mut">Tap the water to drop food. Earn coins by playing <a href="/games.html" style="color:#ff9a3c">VB games</a>, then spend them here.</p></div><span class="lab-mut" id="aqCount"></span></div>'+
+  root.innerHTML='<div class="lab-pad"><div class="lab-row" style="justify-content:space-between;margin-bottom:14px"><div><div class="lab-h">Aquarium</div><p class="lab-mut">Tap the water to drop food. Earn coins by playing <a href="/games.html" style="color:#f1d58e">VB games</a>, then spend them here.</p></div><span class="lab-mut" id="aqCount"></span></div>'+
    '<canvas class="lab-cv" id="aqcv" style="width:100%;aspect-ratio:800/460;cursor:pointer"></canvas>'+
    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px" class="aq-shop"><div class="lab-card"><b>Fish shop</b><div id="aqF" style="margin-top:10px;display:grid;gap:8px"></div></div><div class="lab-card"><b>Decor</b><div id="aqD" style="margin-top:10px;display:grid;gap:8px"></div></div></div></div>'+
    '<style>@media(max-width:700px){.aq-shop{grid-template-columns:1fr!important}}.aqi{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}</style>';
@@ -18,13 +18,13 @@ VBLab.reg("aquarium",{mount:function(root,L){
     root.querySelector("#aqF").innerHTML=FISH.map(function(f){var owned=tank.fish.filter(function(x){return x.t===f.id}).length;return '<div class="aqi"><span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,'+f.c1+','+f.c2+');margin-right:8px"></i>'+f.n+(owned?' <span class="lab-mut">×'+owned+'</span>':'')+'</span><button class="lab-btn" data-buyf="'+f.id+'">'+(f.p?"🪙 "+f.p:"Free")+'</button></div>'}).join("");
     root.querySelector("#aqD").innerHTML=DECOR.map(function(d){var has=tank.decor.indexOf(d.id)>=0;return '<div class="aqi"><span>'+d.n+'</span>'+(has?'<span class="lab-mut">Placed ✓</span>':'<button class="lab-btn" data-buyd="'+d.id+'">🪙 '+d.p+'</button>')+'</div>'}).join("")}
   root.addEventListener("click",function(e){var b=e.target.closest("[data-buyf]"),d=e.target.closest("[data-buyd]");
-    if(b){var f=fx[b.dataset.buyf];if(tank.fish.length>=12){L.toast("Your tank is full (12 fish)");return}if(f.p&&!L.coins.spend(f.p)){L.toast("Not enough coins. Play a <a href='/games.html' style='color:#ff9a3c'>VB game</a> to earn more");return}
+    if(b){var f=fx[b.dataset.buyf];if(tank.fish.length>=12){L.toast("Your tank is full (12 fish)");return}if(f.p&&!L.coins.spend(f.p)){L.toast("Not enough coins. Play a <a href='/games.html' style='color:#f1d58e'>VB game</a> to earn more");return}
       var nm=(prompt("Name your "+f.n+"?",f.n.split(" ")[0])||f.n.split(" ")[0]).replace(/[<>&"]/g,"").slice(0,14);tank.fish.push({t:f.id,name:nm});fs.push(spawn({t:f.id,name:nm}));save();shop();L.beep(600,1200,.15,"sine",.06);L.toast("Welcome, "+nm+"! 🐠")}
     if(d){var dd=DECOR.filter(function(x){return x.id===d.dataset.buyd})[0];if(!L.coins.spend(dd.p)){L.toast("Not enough coins yet");return}tank.decor.push(dd.id);save();shop();L.toast(dd.n+" placed")}});
   cv.addEventListener("click",function(e){var p=L.pos(cv,e,VW,VH);for(var i=0;i<5;i++)food.push({x:p.x+(Math.random()-.5)*30,y:Math.min(p.y,60)+Math.random()*10,vy:20+Math.random()*15});L.beep(1200,600,.05,"sine",.03);
     var day=VBLab.today();if(tank.fedDay!==day){tank.fedDay=day;save();L.coins.add(5);L.toast("Daily feeding bonus +5 🪙")}});
   function decor(t){var has=function(id){return tank.decor.indexOf(id)>=0};
-    if(has("castle")){c.fillStyle="#2a2a33";c.fillRect(560,300,110,110);c.fillRect(550,270,30,140);c.fillRect(650,270,30,140);c.fillStyle="#ff6a00";c.font="700 30px Space Grotesk";c.textAlign="center";c.fillText("VB",615,355);c.fillStyle="#0b0b10";c.beginPath();c.arc(615,410,18,Math.PI,0);c.fill()}
+    if(has("castle")){c.fillStyle="#2a2a33";c.fillRect(560,300,110,110);c.fillRect(550,270,30,140);c.fillRect(650,270,30,140);c.fillStyle="#d9b45a";c.font="700 30px Space Grotesk";c.textAlign="center";c.fillText("VB",615,355);c.fillStyle="#0b0b10";c.beginPath();c.arc(615,410,18,Math.PI,0);c.fill()}
     if(has("rock")){c.fillStyle="#4a4643";c.beginPath();c.moveTo(140,420);c.quadraticCurveTo(200,300,270,420);c.lineTo(250,420);c.quadraticCurveTo(200,340,160,420);c.fill()}
     if(has("chest")){c.fillStyle="#7a4d00";c.fillRect(400,385,60,32);c.fillStyle="#a66b00";c.beginPath();c.ellipse(430,385,30,12,0,Math.PI,0);c.fill();c.fillStyle="#ffd23f";c.fillRect(426,388,8,10);if(Math.sin(t/900)>.7){c.fillStyle="#ffd23f88";c.beginPath();c.arc(430,370,4+Math.random()*3,0,7);c.fill()}}
     if(has("coral")){c.strokeStyle="#ff9ad5";c.lineWidth=7;c.lineCap="round";[[720,420,-1],[740,420,0],[760,420,1]].forEach(function(b){c.beginPath();c.moveTo(b[0],b[1]);c.quadraticCurveTo(b[0]+b[2]*20,b[1]-40,b[0]+b[2]*10,b[1]-75);c.stroke()})}

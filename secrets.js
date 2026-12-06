@@ -25,5 +25,5 @@ if(/\/blog\//.test(location.pathname)){window.addEventListener("scroll",function
 /* the vault */
 if(/vb-vault/.test(location.pathname))setTimeout(function(){found("vault","The Vault")},800);
 /* console hint for curious developers */
-try{console.log("%cVB%c  Hey, developer. Type the word  blaze  anywhere on this page for a secret. 🔥  — Var","background:#ff6a00;color:#000;font:700 14px sans-serif;padding:3px 8px;border-radius:6px","color:#ff9a3c;font:600 13px sans-serif")}catch(e){}
+try{console.log("%cVB%c  Hey, developer. Type the word  blaze  anywhere on this page for a secret. 🔥  — Var","background:#d9b45a;color:#000;font:700 14px sans-serif;padding:3px 8px;border-radius:6px","color:#f1d58e;font:600 13px sans-serif")}catch(e){}
 })();

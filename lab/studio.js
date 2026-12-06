@@ -1,7 +1,7 @@
 /* VB Game Studio — tile-based platformer maker. Build, play, share as a link. */
 VBLab.reg("studio",{mount:function(root,L){
   var COLS=40,ROWS=15,T=32,VW=800,VH=480;
-  var TILES={".":{n:"Empty"},"#":{n:"Block",c:"#3a3a46"},"=":{n:"Brick",c:"#ff6a00"},"^":{n:"Spikes",c:"#ff3d5e"},"o":{n:"Coin",c:"#ffd23f"},"S":{n:"Start",c:"#3de8ff"},"F":{n:"Goal",c:"#2bd46b"},"B":{n:"Bounce",c:"#a66bff"},"x":{n:"Eraser"}};
+  var TILES={".":{n:"Empty"},"#":{n:"Block",c:"#3a3a46"},"=":{n:"Brick",c:"#d9b45a"},"^":{n:"Spikes",c:"#ff3d5e"},"o":{n:"Coin",c:"#ffd23f"},"S":{n:"Start",c:"#3de8ff"},"F":{n:"Goal",c:"#2bd46b"},"B":{n:"Bounce",c:"#a66bff"},"x":{n:"Eraser"}};
   var PRE={
     "First steps":["........................................","........................................","........................................","........................................","........................................","..........................o.o.o.........","........................=======.........","...............o.o......................","..............=====.................F...","......o.o.o.........................###.",".....=======..........^^^...............","S.......................................","####...##########...########..##########","####...##########...########..##########","########################################"],
     "Bounce house":["........................................","........................................","..................o..o..o...............","........................................","...................=======..............","..........o.............................","........................................","..........=.........................o...","....................................=...","...................................F....","S..................................#....","....................^^^^^^^^^^...........","####B######B######B##########B##########","########################################","########################################"]};
@@ -47,7 +47,7 @@ VBLab.reg("studio",{mount:function(root,L){
     for(var y=0;y<ROWS;y++)for(var x=Math.floor(camX/T);x<=Math.floor((camX+VW)/T)&&x<COLS;x++){var ch=lvl[y][x],X=x*T,Y=y*T;
       if(mode==="edit"){c.strokeStyle="rgba(255,255,255,.04)";c.strokeRect(X+.5,Y+.5,T-1,T-1)}
       if(ch==="#"){c.fillStyle="#2a2a33";c.fillRect(X,Y,T,T);c.fillStyle="#3a3a46";c.fillRect(X,Y,T,4)}
-      else if(ch==="="){c.fillStyle="#c24f00";c.fillRect(X,Y,T,T);c.fillStyle="#ff6a00";c.fillRect(X+1,Y+1,T/2-2,T/2-2);c.fillRect(X+T/2+1,Y+1,T/2-2,T/2-2);c.fillRect(X+T/4,Y+T/2+1,T/2-2,T/2-2)}
+      else if(ch==="="){c.fillStyle="#c24f00";c.fillRect(X,Y,T,T);c.fillStyle="#d9b45a";c.fillRect(X+1,Y+1,T/2-2,T/2-2);c.fillRect(X+T/2+1,Y+1,T/2-2,T/2-2);c.fillRect(X+T/4,Y+T/2+1,T/2-2,T/2-2)}
       else if(ch==="B"){c.fillStyle="#2a2a33";c.fillRect(X,Y,T,T);c.fillStyle="#a66bff";c.fillRect(X+3,Y,T-6,8)}
       else if(ch==="^"){c.fillStyle="#ff3d5e";for(var k=0;k<4;k++){c.beginPath();c.moveTo(X+k*8,Y+T);c.lineTo(X+k*8+4,Y+12);c.lineTo(X+k*8+8,Y+T);c.fill()}}
       else if(ch==="o"&&!(mode==="play"&&got[x+","+y])){var bob=Math.sin(performance.now()/250+x)*3;c.fillStyle="#ffd23f";c.beginPath();c.ellipse(X+T/2,Y+T/2+bob,8,10,0,0,7);c.fill();c.fillStyle="#fff6";c.fillRect(X+T/2-2,Y+T/2-5+bob,3,8)}

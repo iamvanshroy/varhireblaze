@@ -16,7 +16,7 @@ export function start(stage, ui) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color("#17121a");
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   lights(scene, { sky: "#ffe6cc", ground: "#2a1a22", sun: "#fff3e0", intensity: 2.4, pos: [4, 8, 6], shadowSize: 6 });
-  const fill = new THREE.PointLight("#ff8a3c", 10, 12); fill.position.set(-3, 3, 2); scene.add(fill);
+  const fill = new THREE.PointLight("#e6c370", 10, 12); fill.position.set(-3, 3, 2); scene.add(fill);
 
   // bedroom
   const floorT = canvasTex(256, 256, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? "#5a3a26" : "#63412b"; c.fillRect(0, i * 32, w, 32); c.fillStyle = "rgba(0,0,0,.15)"; c.fillRect(((i * 97) % 200), i * 32, 2, 32); } });
@@ -25,16 +25,16 @@ export function start(stage, ui) {
   const wallM = mat("#2b2230"); const back = at(box(12, 6, 0.2, "#2b2230"), 0, 3, -4); back.material = wallM; scene.add(back);
   const left = at(box(0.2, 6, 12, "#2b2230"), -5, 3, 0); scene.add(left);
   // neon "GRWM" sign
-  const neon = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.8), new THREE.MeshBasicMaterial({ map: canvasTex(512, 170, (c, w, h) => { c.shadowColor = "#ff6a00"; c.shadowBlur = 30; c.strokeStyle = "#ffb070"; c.lineWidth = 8; c.font = "bold 120px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.strokeText("GRWM", w / 2, h / 2); c.strokeText("GRWM", w / 2, h / 2); }), transparent: true })); neon.position.set(1.8, 4.1, -3.88); scene.add(neon);
+  const neon = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.8), new THREE.MeshBasicMaterial({ map: canvasTex(512, 170, (c, w, h) => { c.shadowColor = "#d9b45a"; c.shadowBlur = 30; c.strokeStyle = "#f5dfa6"; c.lineWidth = 8; c.font = "bold 120px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.strokeText("GRWM", w / 2, h / 2); c.strokeText("GRWM", w / 2, h / 2); }), transparent: true })); neon.position.set(1.8, 4.1, -3.88); scene.add(neon);
   // mirror
   const mirror = new THREE.Group(); mirror.add(at(box(1.5, 3.2, 0.12, "#d9b48f"), 0, 1.7, 0)); const glass = at(box(1.3, 3.0, 0.02, "#9fb6c8", { metalness: 0.9, roughness: 0.08 }), 0, 1.7, 0.07); mirror.add(glass); mirror.position.set(-3.2, 0, -3.8); scene.add(mirror);
   // bed + wardrobe + plant
-  const bed = new THREE.Group(); bed.add(at(box(2.4, 0.5, 3.4, "#3b2a1e"), 0, 0.25, 0)); bed.add(at(box(2.3, 0.3, 3.2, "#f4f4f6"), 0, 0.62, 0)); bed.add(at(box(2.3, 0.12, 1.8, "#ff6a00"), 0, 0.8, 0.6)); bed.add(at(box(0.8, 0.22, 0.5, "#f4f4f6"), -0.5, 0.86, -1.2)); bed.add(at(box(0.8, 0.22, 0.5, "#f4f4f6"), 0.5, 0.86, -1.2)); bed.add(at(box(2.4, 1.4, 0.15, "#3b2a1e"), 0, 0.9, -1.7));
+  const bed = new THREE.Group(); bed.add(at(box(2.4, 0.5, 3.4, "#3b2a1e"), 0, 0.25, 0)); bed.add(at(box(2.3, 0.3, 3.2, "#f4f4f6"), 0, 0.62, 0)); bed.add(at(box(2.3, 0.12, 1.8, "#d9b45a"), 0, 0.8, 0.6)); bed.add(at(box(0.8, 0.22, 0.5, "#f4f4f6"), -0.5, 0.86, -1.2)); bed.add(at(box(0.8, 0.22, 0.5, "#f4f4f6"), 0.5, 0.86, -1.2)); bed.add(at(box(2.4, 1.4, 0.15, "#3b2a1e"), 0, 0.9, -1.7));
   bed.position.set(3.4, 0, -1.8); scene.add(bed);
   const ward = new THREE.Group(); ward.add(at(box(1.4, 3.4, 0.9, "#1b1b22"), 0, 1.7, 0)); ward.add(at(box(0.04, 3.2, 0.02, "#000"), 0, 1.7, 0.46)); ward.add(at(box(0.06, 0.4, 0.06, "#ffd23f"), -0.12, 1.8, 0.48)); ward.add(at(box(0.06, 0.4, 0.06, "#ffd23f"), 0.12, 1.8, 0.48)); ward.position.set(-4.3, 0, -1.2); ward.rotation.y = Math.PI / 2; scene.add(ward);
   const plant = new THREE.Group(); plant.add(at(cyl(0.25, 0.2, 0.5, "#c9724a", 8), 0, 0.25, 0)); for (let i = 0; i < 6; i++) { const l = ball(0.28, "#2f7a3a", 0); l.position.set(Math.cos(i) * 0.2, 0.75 + (i % 3) * 0.18, Math.sin(i) * 0.2); plant.add(l); } plant.position.set(1.4, 0, -3.3); scene.add(plant);
   // rug + pedestal
-  const rug = new THREE.Mesh(new THREE.CircleGeometry(1.4, 24), mat("#ff6a00", { roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.y = 0.01; rug.receiveShadow = true; scene.add(rug);
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(1.4, 24), mat("#d9b45a", { roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.y = 0.01; rug.receiveShadow = true; scene.add(rug);
   const ped = at(cyl(0.9, 0.95, 0.14, "#111114", 24), 0, 0.07, 0); ped.receiveShadow = true; scene.add(ped);
 
   let outfit = getOutfit(), vansh = null;

@@ -1,7 +1,7 @@
 /* VB Pet Universe — hatch and raise an original creature. Stats decay in real time, saved locally. */
 VBLab.reg("pets",{mount:function(root,L){
   var KEY="vb_pet",HOUR=3600e3,raf=0;
-  var SPECIES=[{n:"Blazelet",c1:"#ff6a00",c2:"#ffb066"},{n:"Glimmo",c1:"#3de8ff",c2:"#b8f6ff"},{n:"Mossling",c1:"#2bd46b",c2:"#a8f5c4"},{n:"Violoop",c1:"#a66bff",c2:"#dcc6ff"}];
+  var SPECIES=[{n:"Blazelet",c1:"#d9b45a",c2:"#f5dfa6"},{n:"Glimmo",c1:"#3de8ff",c2:"#b8f6ff"},{n:"Mossling",c1:"#2bd46b",c2:"#a8f5c4"},{n:"Violoop",c1:"#a66bff",c2:"#dcc6ff"}];
   var STAGES=[{n:"Egg",xp:0},{n:"Baby",xp:20},{n:"Kid",xp:120},{n:"Teen",xp:320},{n:"Adult",xp:700}];
   var pet=L.ls(KEY,null),anim={act:"",t:0,hearts:[]};
   function now(){return Date.now()}
@@ -23,7 +23,7 @@ VBLab.reg("pets",{mount:function(root,L){
     '<div><canvas class="lab-cv" id="ptcv" style="width:100%;aspect-ratio:4/3;cursor:pointer"></canvas></div>'+
     '<div class="lab-card"><div class="lab-row" style="justify-content:space-between"><div><div class="lab-h" id="ptN" style="margin:0"></div><span class="lab-mut" id="ptS"></span></div><span class="coinpill" id="ptAge"></span></div>'+
     '<div style="margin:12px 0 4px">'+bar("food","🍙")+bar("fun","🎾")+bar("energy","⚡")+bar("clean","🫧")+'</div>'+
-    '<div class="lab-mut" style="font-size:12px;margin-bottom:6px">Growth</div><div style="height:6px;background:#1b1b22;border-radius:9px"><div id="ptXp" style="height:100%;background:linear-gradient(90deg,#ff6a00,#ffd23f);border-radius:9px;transition:width .5s"></div></div>'+
+    '<div class="lab-mut" style="font-size:12px;margin-bottom:6px">Growth</div><div style="height:6px;background:#1b1b22;border-radius:9px"><div id="ptXp" style="height:100%;background:linear-gradient(90deg,#d9b45a,#ffd23f);border-radius:9px;transition:width .5s"></div></div>'+
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px"><button class="lab-btn" data-a="feed">🍙 Feed</button><button class="lab-btn" data-a="play">🎾 Play</button><button class="lab-btn" data-a="clean">🫧 Bath</button><button class="lab-btn" data-a="sleep" id="ptSleep">🌙 Sleep</button></div>'+
     '<p class="lab-mut" id="ptMsg" style="margin-top:12px;min-height:22px;font-size:13px"></p>'+
     '<button class="lab-btn" id="ptRel" style="margin-top:6px;font-size:12px;opacity:.6">Start over with a new egg</button></div></div><style>@media(max-width:760px){.pt-wrap{grid-template-columns:1fr!important}}</style>';

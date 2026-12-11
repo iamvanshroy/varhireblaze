@@ -266,7 +266,6 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:grid;place-items:center;z-index:120;padding:20px}
 .modal .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;max-width:400px;width:100%;text-align:center}
 .modal h3{font-size:22px;margin-bottom:8px}.modal p{color:var(--mut);font-size:14px;margin-bottom:18px}
-#mDl{margin:6px auto 0}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:#1b1b22;border:1px solid var(--o);padding:10px 18px;border-radius:999px;font-size:13px;z-index:130;transition:.3s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:0 auto;background:#141419;border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;z-index:99;box-shadow:0 20px 60px -20px #000;font-size:13px;color:#cfcfd6}
@@ -685,11 +684,11 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="app3-txt reveal">
       <span class="eyebrow"><i class="app3-dot"></i>New · VarHireBlaze app</span>
       <h2 id="appH" class="h-lg">Your break.<br><span class="o">One tap away.</span></h2>
-      <p class="sub">Install VarHireBlaze on your phone or laptop. It opens full-screen like a real app, launches from your home screen, and games you've played keep working even on a weak connection. It's free, about 2 MB on Android, and there's no login.</p>
-      <div class="app3-btns"><a class="btn btn-o" href="/download/VarHireBlaze.apk" download>⬇ Download APK for Android</a><button class="btn btn-g" data-install="android">📲 Quick install (Chrome)</button><button class="btn btn-g" data-install="ios">📱 Add to iPhone / iPad</button></div>
+      <p class="sub">Install VarHireBlaze on your phone or laptop. It opens full-screen like a real app, launches from your home screen, and games you've played keep working even on a weak connection. It's free, needs no download from an app store, and there's no login.</p>
+      <div class="app3-btns"><button class="btn btn-o" data-install="android">📲 Install on Android (Chrome)</button><button class="btn btn-g" data-install="ios">📱 Add to iPhone / iPad</button></div>
       <p class="app3-state" data-app-state>Install now. It's free</p>
       <div class="app3-steps">
-        <div id="appAndroid" class="app3-card"><b>🤖 Android</b><ol><li>Tap <b>Download APK</b> (2.2 MB) and open the file.</li><li>If Android asks, allow installs from your browser. That's normal for apps outside the Play Store.</li><li>Tap <b>Install</b>. Or use <b>Quick install</b> in Chrome with no file at all.</li></ol></div>
+        <div id="appAndroid" class="app3-card"><b>🤖 Android</b><ol><li>Open varhireblaze.com in <b>Chrome</b>.</li><li>Tap <b>Install on Android</b>, or open the ⋮ menu and tap <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>. VarHireBlaze opens full-screen from your home screen.</li></ol></div>
         <div id="appIOS" class="app3-card"><b>📱 iPhone and iPad</b><ol><li>Open varhireblaze.com in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
       </div>
       <p class="app3-note">On a computer, look for the install icon at the right of the address bar in Chrome or Edge.</p>
@@ -747,13 +746,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   <button class="btn btn-o" id="cookieOk">Accept</button>
 </div>
 
-<div class="modal hidden" id="modal"><div class="box">
-  <h3 id="mTitle">Share to unlock</h3>
-  <p id="mText"></p>
-  <div class="share" id="shareRow"><button class="sb wa" data-share="wa">WhatsApp</button><button class="sb ig" data-share="ig">Instagram</button><button class="sb x" data-share="x">X</button><button class="sb sms" data-share="sms">SMS</button></div>
-  <button class="btn btn-o hidden" id="mDl">⬇ Download now</button>
-  <div><button class="btn btn-g" id="mClose" style="margin-top:16px;padding:9px 18px">Close</button></div>
-</div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -769,10 +761,6 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 const mail = document.getElementById("mail");
 mail.textContent = CONFIG.email; mail.href = "mailto:" + CONFIG.email;
 
-/* ---------- unlock state ---------- */
-let UNLOCKED = new Set();
-try{ UNLOCKED = new Set(JSON.parse(localStorage.getItem("vhb_unlocked")||"[]")); }catch(e){}
-const saveUnlocked = ()=>{ try{ localStorage.setItem("vhb_unlocked", JSON.stringify([...UNLOCKED])); }catch(e){} };
 
 /* ---------- wallpaper engine (drawn live, so previews = real downloads) ---------- */
 const O="#d9b45a", O2="#f1d58e";
@@ -951,10 +939,9 @@ function cardHTML({id,name,desc,inner,tall,free}){
     <div class="prev ${tall?"tall":""} ${open?"":"locked"}">
       <div class="inner">${inner}</div>
       ${free?`<span class="free-badge">FREE</span>`:""}
-      <div class="lock"><div class="lk">🔒</div>Tap to unlock</div>
     </div>
     <div class="meta"><div><h3>${name}</h3><p>${desc}</p></div>
-      <button class="btn ${open?"btn-o":"btn-g"} act" data-id="${id}">${open?"⬇ Download":"🔓 Unlock"}</button>
+      <button class="btn btn-o act" data-id="${id}">⬇ Download</button>
     </div></div>`;
 }
 const ITEMS = {};
@@ -968,13 +955,6 @@ document.getElementById("mobGrid").innerHTML = MOB.map(([k,n,f],i)=>{ const id="
   make(); make(); })();
 const paintPreviews = ()=>document.querySelectorAll("canvas[data-k]").forEach(cv=>paint(cv,cv.dataset.k,+cv.dataset.w,+cv.dataset.h,+cv.dataset.s));
 paintPreviews(); if(document.fonts) document.fonts.ready.then(paintPreviews);
-
-function refreshCard(id){
-  document.querySelectorAll(`.card[data-id="${id}"]`).forEach(card=>{
-    card.querySelector(".prev").classList.remove("locked");
-    const b=card.querySelector(".act"); b.className="btn btn-o act"; b.dataset.id=id; b.textContent="⬇ Download";
-  });
-}
 
 /* ---------- downloads ---------- */
 function saveBlob(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500); }
@@ -1024,9 +1004,7 @@ h2{font-size:14px;text-transform:uppercase;margin:22px 0 8px}ul{margin:4px 0 12p
 <div class="page">${page}</div></body></html>`;
 }
 
-/* ---------- share to unlock ---------- */
-const modal=document.getElementById("modal"), mTitle=document.getElementById("mTitle"), mText=document.getElementById("mText"), mDl=document.getElementById("mDl");
-let pending=null;
+/* ---------- sharing (optional) ---------- */
 const shareText = ()=>`🔥 Free AI resume checker + 3D wallpapers & resume templates. No login. Check your ATS score in 10 sec: ${CONFIG.siteUrl}`;
 function shareTo(where){
   const t=encodeURIComponent(shareText()), u=encodeURIComponent(CONFIG.siteUrl);
@@ -1036,28 +1014,11 @@ function shareTo(where){
     else { try{ navigator.clipboard.writeText(shareText()); }catch(e){} window.open("https://www.instagram.com/","_blank","noopener"); toast("Link copied — paste it in your Insta story or DM 📋"); }
   } else window.open(links[where],"_blank","noopener") || (location.href=links[where]);
 }
-function openUnlock(id){
-  pending=id; mTitle.textContent="Share to unlock 🔓";
-  mText.textContent=`Share VarHireBlaze once and "${ITEMS[id].name}" unlocks instantly. 100% free.`;
-  mDl.classList.add("hidden"); document.getElementById("shareRow").classList.remove("hidden"); modal.classList.remove("hidden");
-}
-document.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",()=>{
-  shareTo(b.dataset.share);
-  if(b.closest("#modal") && pending){
-    const id=pending;
-    setTimeout(()=>{ UNLOCKED.add(id); saveUnlocked(); refreshCard(id);
-      mTitle.textContent="Unlocked ✅"; mText.textContent=`Thanks for sharing! "${ITEMS[id].name}" is yours.`;
-      document.getElementById("shareRow").classList.add("hidden"); mDl.classList.remove("hidden"); mDl.dataset.id=id; },1200);
-  }
-}));
-mDl.onclick=()=>{ download(mDl.dataset.id); modal.classList.add("hidden"); };
+document.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",()=>shareTo(b.dataset.share)));
 document.addEventListener("click",e=>{
-  const b=e.target.closest(".act") || (e.target.closest(".prev.locked") && e.target.closest(".card").querySelector(".act")); if(!b) return;
-  const id=b.dataset.id, it=ITEMS[id];
-  isOpen(id,it.free) ? download(id) : openUnlock(id);
+  const b=e.target.closest(".act"); if(!b) return;
+  download(b.dataset.id);
 });
-document.getElementById("mClose").onclick=()=>modal.classList.add("hidden");
-modal.onclick=e=>{ if(e.target===modal) modal.classList.add("hidden"); };
 function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),2600); }
 
 
